@@ -6,7 +6,9 @@
         {% import 'macros.jinja2' as macros with context %}
         {{ macros.header() }}
     </head>
-    <body class="bg-dark text-light">
+    <body class="bg-dark text-light"
+          data-plotly-url="{{ url_for('static', filename='js/libs/plotly.js') }}"
+          data-plotly-error="{{ gettext('Could not load heart rate chart.') }}">
         {{ macros.navbar('workouts') }}
 
         {% import 'monthGoal/monthGoalsMacros.jinja2' as monthGoalsMacros with context %}
