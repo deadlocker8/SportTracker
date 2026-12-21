@@ -205,6 +205,12 @@ The overview page shows statistics (latest, average, min and max weight), a char
 
 ![](docs/screenshots/body_weight.png)
 
+### Absences
+Record times in which you were not able to work out, e.g. because of sickness or vacation.
+Absences are shown in the calendar chart and on the workouts page, so a gap in your workouts can easily be explained later on.
+
+![](docs/screenshots/absences.jpg)
+
 ### Available languages
 - German
 - English
