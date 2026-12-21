@@ -13,6 +13,7 @@ from flask_login import current_user, login_required
 from sqlalchemy import String, Time, asc, cast, desc, extract, func
 
 from sporttracker import Constants
+from sporttracker.absence.AbsenceEntity import get_absences_by_date_range
 from sporttracker.db import db
 from sporttracker.helpers import DateFormats, Helpers
 from sporttracker.helpers.Helpers import format_duration
@@ -368,6 +369,7 @@ def construct_blueprint(
         }
 
         quickFilterState = get_quick_filter_state_by_user(current_user.id)
+        absencesInYear = get_absences_by_date_range(date(year=year, month=1, day=1), date(year=year, month=12, day=31))
 
         months = []
         for monthNumber in range(1, 13):
@@ -391,7 +393,8 @@ def construct_blueprint(
                         colors.append(workoutType.background_color_hex)
 
                 gradient = __determine_gradient(colors)
-                isWeekend = date(year=year, month=monthNumber, day=dayNumber).weekday() in [5, 6]
+                currentDate = date(year=year, month=monthNumber, day=dayNumber)
+                isWeekend = currentDate.weekday() in [5, 6]
 
                 days.append(
                     {
@@ -399,6 +402,7 @@ def construct_blueprint(
                         'numberOfWorkoutsPerType': numberOfWorkoutsPerType,
                         'gradient': gradient,
                         'isWeekend': isWeekend,
+                        'absences': [absence for absence in absencesInYear if absence.contains_date(currentDate)],
                     }
                 )
 

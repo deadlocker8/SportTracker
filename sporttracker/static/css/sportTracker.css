@@ -1,5 +1,6 @@
 :root {
     --color-background: #212121;
+    --color-absence: var(--bs-danger);
 }
 
 @font-face {
@@ -145,6 +146,24 @@ body {
 .calendar-cell {
     width: 1.7rem;
     min-width: 1.7rem;
+}
+
+.absence-day {
+    background-color: var(--color-absence);
+}
+
+.absence-day-with-workout {
+    outline: 4px solid var(--color-absence);
+    outline-offset: -3px;
+}
+
+.calendar-cell[data-bs-toggle="tooltip"]:hover {
+    cursor: pointer;
+}
+
+.calendar-legend-cell {
+    height: 1.2rem;
+    border-radius: var(--bs-badge-border-radius, var(--bs-border-radius));
 }
 
 .btn-available-year {

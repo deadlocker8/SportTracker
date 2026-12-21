@@ -1,4 +1,13 @@
 <!DOCTYPE html>
+{% macro absence_tooltip(absences) -%}
+    {%- for absence in absences -%}
+        <div class="d-flex align-items-center justify-content-center">
+            <span class="material-symbols-outlined filled fs-6 me-1">{{ absence.type.icon }}</span>
+            <span>{{ absence.type.get_localized_name() }}:&nbsp;{{ absence.start_date | format_date }}{% if absence.start_date != absence.end_date %}&nbsp;&ndash;&nbsp;{{ absence.end_date | format_date }}{% endif %}</span>
+        </div>
+    {%- endfor -%}
+{%- endmacro %}
+
 <html>
     <head>
         <meta charset="UTF-8">
@@ -10,7 +19,7 @@
         {{ macros.navbar('calendar') }}
 
         <div id="main" class="center-align">
-            <section class="py-5 text-center calendar-container">
+            <section class="py-4 text-center calendar-container">
                 <div class="row mb-2">
                     <div class="col col-12 mx-auto">
                         {% call macros.headline(gettext('Calendar') + ' ' + selectedYear | string) %}
@@ -30,6 +39,18 @@
                                 </a>
                             {% endfor %}
                         </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col col-12 mx-auto d-flex align-items-center justify-content-center flex-wrap gap-3">
+                        <div class="d-flex align-items-center">
+                            <div class="calendar-cell calendar-legend-cell absence-day me-2"></div>
+                            <span>= {{ gettext('Absence') }}</span>
+                        </div>
+                        <a href="{{ url_for('absences.listAbsences') }}" class="btn btn-sm btn-light d-flex align-items-center">
+                            <span class="material-symbols-outlined filled fs-5 me-1">event_busy</span>{{ gettext('Manage absences') }}
+                        </a>
                     </div>
                 </div>
 
@@ -59,10 +80,17 @@
                                         {% set weekendBorder = 'bg-secondary text-black' %}
                                     {% endif %}
 
-                                    {% if day['gradient'] is none %}
+                                    {% set absenceAttributes = '' %}
+                                    {% if day['absences'] %}
+                                        {% set absenceAttributes %}data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="{{ absence_tooltip(day['absences']) | e }}"{% endset %}
+                                    {% endif %}
+
+                                    {% if day['gradient'] is none and day['absences'] %}
+                                        <div class="d-flex align-items-center justify-content-center badge mx-1 calendar-cell text-black absence-day" {{ absenceAttributes }}>{{ day['number'] }}</div>
+                                    {% elif day['gradient'] is none %}
                                         <div class="d-flex align-items-center justify-content-center badge mx-1 calendar-cell text-secondary {{ weekendBorder }} border border-secondary">{{ day['number'] }}</div>
                                     {% else %}
-                                        <div class="d-flex align-items-center justify-content-center badge mx-1 calendar-cell text-black {{ weekendBorder }}" style="{{ day['gradient'] }}">{{ day['number'] }}</div>
+                                        <div class="d-flex align-items-center justify-content-center badge mx-1 calendar-cell text-black {{ weekendBorder }} {% if day['absences'] %}absence-day-with-workout{% endif %}" style="{{ day['gradient'] }}" {{ absenceAttributes }}>{{ day['number'] }}</div>
                                     {% endif %}
 
                                 {% endfor %}
@@ -78,5 +106,11 @@
         </div>
 
         {{ macros.scripts() }}
+        <script>
+            document.querySelectorAll('.calendar-cell[data-bs-toggle="tooltip"]').forEach(function(element)
+            {
+                new bootstrap.Tooltip(element);
+            });
+        </script>
     </body>
 </html>
