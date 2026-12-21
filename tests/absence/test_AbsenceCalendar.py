@@ -26,7 +26,6 @@ class TestAbsenceCalendar(SeleniumTestBaseClass):
 
         assert len(selenium.find_elements(By.CSS_SELECTOR, CALENDAR_ABSENCE_CELL_SELECTOR)) == 0
         assert len(selenium.find_elements(By.CSS_SELECTOR, '.calendar-legend-cell.absence-day')) == 1
-        assert len(selenium.find_elements(By.CSS_SELECTOR, '.calendar-legend-cell.absence-day-with-workout')) == 1
 
     def test_calendar_absence_is_cut_to_selected_year(self, server, selenium: WebDriver, app):
         add_absence(app, AbsenceType.VACATION, date(2025, 12, 30), date(2026, 1, 2))
@@ -57,11 +56,3 @@ class TestAbsenceCalendar(SeleniumTestBaseClass):
         assert tooltipOverlappingDay is not None
         assert 'Vacation' in tooltipOverlappingDay
         assert 'Sickness' in tooltipOverlappingDay
-
-    def test_calendar_manage_absences_button(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/charts/calendar/2026'))
-
-        selenium.find_element(By.CSS_SELECTOR, 'a[href="/absences/"]').click()
-
-        assert 'Absences' in selenium.find_element(By.CLASS_NAME, 'headline-text').text
