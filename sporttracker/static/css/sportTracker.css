@@ -187,6 +187,44 @@ body {
     border-width: 10px !important;
 }
 
+.absence-bracket {
+    position: relative;
+    flex: 0 0 1.25rem;
+}
+
+.absence-bracket-offset {
+    margin-left: 1.25rem;
+}
+
+.absence-bracket-start::before,
+.absence-bracket-inside::before,
+.absence-bracket-end::before {
+    content: '';
+    position: absolute;
+    left: 0.25rem;
+    right: 0;
+    border-left: 3px solid var(--color-absence);
+}
+
+.absence-bracket-start::before {
+    top: 50%;
+    bottom: 0;
+    border-top: 3px solid var(--color-absence);
+    border-top-left-radius: var(--bs-border-radius);
+}
+
+.absence-bracket-inside::before {
+    top: 0;
+    bottom: 0;
+}
+
+.absence-bracket-end::before {
+    top: 0;
+    bottom: 0;
+    border-bottom: 3px solid var(--color-absence);
+    border-bottom-left-radius: var(--bs-border-radius);
+}
+
 .margin-maintenance {
     margin-left: -10px;
 }

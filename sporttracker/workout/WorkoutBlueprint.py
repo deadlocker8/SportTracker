@@ -23,12 +23,13 @@ from sporttracker.quickFilter.QuickFilterStateEntity import QuickFilterState, ge
 from sporttracker.user.CustomWorkoutFieldEntity import get_custom_fields_by_workout_type_with_values
 from sporttracker.user.ParticipantEntity import get_participants
 from sporttracker.workout.heartRate.HeartRateService import HeartRateService
+from sporttracker.workout.MonthModel import MonthModel, build_month_list_items
 from sporttracker.workout.WorkoutEntity import (
     Workout,
     get_workout_names_by_type,
     get_workouts_by_year_and_month_by_type,
 )
-from sporttracker.workout.WorkoutModel import DistanceWorkoutModel, FitnessWorkoutModel, MonthModel
+from sporttracker.workout.WorkoutModel import DistanceWorkoutModel, FitnessWorkoutModel
 from sporttracker.workout.WorkoutService import WorkoutService
 from sporttracker.workout.WorkoutType import WorkoutType
 
@@ -153,9 +154,11 @@ def __get_month_model(
     entries = workoutModels + maintenanceEvents + absenceEntries
     entries.sort(key=lambda entry: entry.get_date_time(), reverse=True)
 
+    items = build_month_list_items(entries)
+
     return MonthModel(
         format_datetime(monthDate, format='MMMM yyyy'),
-        entries,
+        items,
         MonthGoalService.get_goal_summaries_by_year_and_month_and_types(
             monthDate.year,
             monthDate.month,

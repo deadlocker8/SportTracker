@@ -308,7 +308,7 @@
 {% macro render_month(monthModel) -%}
     <div class="px-xxl-5 px-xl-4 px-lg-3">
         <h3 class="mt-4">{{ monthModel.name }}</h3>
-        <div class="py-2">
+        <div class="py-2 absence-bracket-offset">
             {% for goal in monthModel.goals %}
                 <div class="row">
                     <div class="col col-12 mx-auto">
@@ -331,18 +331,27 @@
             {% endfor %}
         </div>
 
-        {% for entry in monthModel.entries %}
-            {% if entry.__class__.__name__ == 'DistanceWorkoutModel' %}
-                {{ render_distance_workout_card(entry) }}
-            {% elif entry.__class__.__name__ == 'FitnessWorkoutModel' %}
-                {{ render_fitness_workout_card(entry) }}
-            {% elif entry.__class__.__name__ == 'MaintenanceEvent' %}
-                {{ render_maintenance_event_card(entry) }}
-            {% elif entry.__class__.__name__ == 'AbsenceMonthEntry' %}
-                {{ render_absence_card(entry) }}
-            {% endif %}
+        {% for item in monthModel.items %}
+            <div class="d-flex">
+                <div class="absence-bracket absence-bracket-{{ item.bracket_position.name | lower }}"></div>
+                <div class="flex-grow-1 min-width-0">
+                    {{ render_month_entry(item.entry) }}
+                </div>
+            </div>
         {% endfor %}
     </div>
+{%- endmacro %}
+
+{% macro render_month_entry(entry) -%}
+    {% if entry.__class__.__name__ == 'DistanceWorkoutModel' %}
+        {{ render_distance_workout_card(entry) }}
+    {% elif entry.__class__.__name__ == 'FitnessWorkoutModel' %}
+        {{ render_fitness_workout_card(entry) }}
+    {% elif entry.__class__.__name__ == 'MaintenanceEvent' %}
+        {{ render_maintenance_event_card(entry) }}
+    {% elif entry.__class__.__name__ == 'AbsenceMonthEntry' %}
+        {{ render_absence_card(entry) }}
+    {% endif %}
 {%- endmacro %}
 
 {% macro workout_form_name(workout, workoutNames) -%}

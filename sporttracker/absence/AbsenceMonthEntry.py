@@ -18,6 +18,9 @@ class AbsenceMonthEntry(DateTimeAccess):
     def get_number_of_days_in_month(self) -> int:
         return (self.end_date_in_month - self.start_date_in_month).days + 1
 
+    def contains_date(self, day: date) -> bool:
+        return self.start_date_in_month <= day <= self.end_date_in_month
+
 
 def get_absence_entries_by_year_and_month(year: int, month: int) -> list[AbsenceMonthEntry]:
     __, numberOfDays = calendar.monthrange(year, month)

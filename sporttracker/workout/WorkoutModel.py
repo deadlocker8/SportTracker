@@ -4,16 +4,9 @@ from typing import Any
 
 from pydantic import BaseModel, field_validator
 
-from sporttracker.absence.AbsenceMonthEntry import AbsenceMonthEntry
 from sporttracker.gpx.GpxMetadataEntity import GpxMetadata
 from sporttracker.helpers import DateFormats
 from sporttracker.helpers.DateTimeAccess import DateTimeAccess
-from sporttracker.maintenance.MaintenanceEventInstanceEntity import (
-    MaintenanceEvent,
-)
-from sporttracker.monthGoal.MonthGoalEntity import (
-    MonthGoalSummary,
-)
 from sporttracker.user.UserEntity import get_user_by_id
 from sporttracker.workout.distance.DistanceWorkoutEntity import (
     DistanceWorkout,
@@ -90,13 +83,6 @@ class FitnessWorkoutModel(BaseWorkoutModel):
             fitness_workout_categories=workout.get_workout_categories(),
             fitness_workout_type=workout.fitness_workout_type,
         )
-
-
-@dataclass
-class MonthModel:
-    name: str
-    entries: list[DistanceWorkoutModel | FitnessWorkoutModel | MaintenanceEvent | AbsenceMonthEntry]
-    goals: list[MonthGoalSummary]
 
 
 class BaseWorkoutFormModel(BaseModel):
