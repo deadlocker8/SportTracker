@@ -1,4 +1,5 @@
 # 2.5.0 - (XX.XX.XX)
+- add: it is now possible to manage absences (sickness and vacation). Absences are shown in the calendar chart and on the workouts page, workouts during an absence are grouped with it (#326)
 - fix: heart-rate chart is working again (#325)
 
 # 2.4.0 - (18.11.26)
