@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-17 23:47+0100\n"
-"PO-Revision-Date: 2026-11-17 23:49+0100\n"
+"POT-Creation-Date: 2026-12-22 00:21+0100\n"
+"PO-Revision-Date: 2026-12-22 00:26+0100\n"
 "Last-Translator: \n"
 "Language-Team: de <LL@li.org>\n"
 "Language: de\n"
@@ -18,6 +18,14 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 "X-Generator: Poedit 3.10\n"
+
+#: ../absence/AbsenceType.py:25
+msgid "Sickness"
+msgstr "Krankheit"
+
+#: ../absence/AbsenceType.py:27
+msgid "Vacation"
+msgstr "Urlaub"
 
 #: ../achievement/AchievementBlueprint.py:52
 #: ../achievement/AchievementBlueprint.py:137
@@ -129,7 +137,7 @@ msgstr "Anzahl Workouts"
 #: ../templates/monthGoal/monthGoalDurationForm.jinja2:103
 #: ../templates/monthGoal/monthGoalDurationMultipleForm.jinja2:95
 #: ../templates/monthGoal/monthGoalDurationMultipleForm.jinja2:113
-#: ../templates/workout/workoutMacros.jinja2:407
+#: ../templates/workout/workoutMacros.jinja2:418
 msgid "Hours"
 msgstr "Stunden"
 
@@ -186,39 +194,39 @@ msgstr "Adipositas Grad II"
 msgid "Obese Class III"
 msgstr "Adipositas Grad III"
 
-#: ../chart/ChartBlueprint.py:144
+#: ../chart/ChartBlueprint.py:145
 msgid "Unknown"
 msgstr "Unbekannt"
 
-#: ../chart/ChartBlueprint.py:153
+#: ../chart/ChartBlueprint.py:154
 msgid "Distance per custom field"
 msgstr "Strecke pro benutzerdefiniertem Feld"
 
-#: ../chart/ChartBlueprint.py:181
+#: ../chart/ChartBlueprint.py:182
 msgid "You"
 msgstr "Du"
 
-#: ../chart/ChartBlueprint.py:198
+#: ../chart/ChartBlueprint.py:199
 msgid "Distance per participant for workout type "
 msgstr "Strecke pro Teilnehmer für Workouttyp "
 
-#: ../chart/ChartBlueprint.py:281 ../templates/chart/chartChooser.jinja2:63
+#: ../chart/ChartBlueprint.py:282 ../templates/chart/chartChooser.jinja2:63
 msgid "Duration per Workout"
 msgstr "Dauer pro Workout"
 
-#: ../chart/ChartBlueprint.py:358 ../templates/chart/chartChooser.jinja2:70
+#: ../chart/ChartBlueprint.py:359 ../templates/chart/chartChooser.jinja2:70
 msgid "Speed per Workout"
 msgstr "Geschwindigkeit pro Workout"
 
-#: ../chart/ChartBlueprint.py:619
+#: ../chart/ChartBlueprint.py:623
 msgid "Tiles"
 msgstr "Kacheln"
 
-#: ../chart/ChartBlueprint.py:709 ../templates/chart/chartChooser.jinja2:98
+#: ../chart/ChartBlueprint.py:713 ../templates/chart/chartChooser.jinja2:98
 msgid "Heatmap Weekdays"
 msgstr "Heatmap Wochentage"
 
-#: ../chart/ChartBlueprint.py:744 ../templates/chart/chartChooser.jinja2:105
+#: ../chart/ChartBlueprint.py:748 ../templates/chart/chartChooser.jinja2:105
 msgid "Heatmap Months"
 msgstr "Heatmap Monate"
 
@@ -506,7 +514,7 @@ msgstr "Auto"
 msgid "Train"
 msgstr "Zug"
 
-#: ../templates/about.jinja2:6 ../templates/macros.jinja2:220
+#: ../templates/about.jinja2:6 ../templates/macros.jinja2:228
 msgid "About"
 msgstr "Über"
 
@@ -546,7 +554,7 @@ msgstr "Server Statistiken"
 #: ../templates/plannedTour/plannedTours.jinja2:103
 #: ../templates/serverStatistics/serverStatistics.jinja2:66
 #: ../templates/serverStatistics/serverStatistics.jinja2:87
-#: ../templates/workout/workouts.jinja2:5 ../templates/workout/workouts.jinja2:25
+#: ../templates/workout/workouts.jinja2:5 ../templates/workout/workouts.jinja2:27
 msgid "Workouts"
 msgstr "Workouts"
 
@@ -583,8 +591,8 @@ msgstr "Diagramme"
 msgid "Achievements"
 msgstr "Errungenschaften"
 
-#: ../templates/chart/chartCalendar.jinja2:5
-#: ../templates/chart/chartCalendar.jinja2:16 ../templates/macros.jinja2:119
+#: ../templates/chart/chartCalendar.jinja2:14
+#: ../templates/chart/chartCalendar.jinja2:25 ../templates/macros.jinja2:119
 msgid "Calendar"
 msgstr "Kalender"
 
@@ -632,7 +640,7 @@ msgstr "Wartung"
 #: ../templates/macros.jinja2:185 ../templates/maintenance/maintenance.jinja2:91
 #: ../templates/maintenance/maintenances.jinja2:102
 #: ../templates/search/searchMacros.jinja2:85
-#: ../templates/workout/workoutMacros.jinja2:559
+#: ../templates/workout/workoutMacros.jinja2:570
 msgid "Equipment"
 msgstr "Ausrüstung"
 
@@ -651,40 +659,45 @@ msgstr "Tile Hunting"
 msgid "Tile Hunting Heatmap"
 msgstr "Tile Hunting Heatmap"
 
-#: ../templates/macros.jinja2:229 ../templates/search/searchMacros.jinja2:12
+#: ../templates/absence/absences.jinja2:6 ../templates/absence/absences.jinja2:16
+#: ../templates/macros.jinja2:220
+msgid "Absences"
+msgstr "Auszeiten"
+
+#: ../templates/macros.jinja2:237 ../templates/search/searchMacros.jinja2:12
 #: ../templates/search/searchMacros.jinja2:148
 msgid "Search"
 msgstr "Suche"
 
-#: ../templates/macros.jinja2:244
+#: ../templates/macros.jinja2:252
 msgid "Login"
 msgstr "Login"
 
-#: ../templates/macros.jinja2:272
+#: ../templates/macros.jinja2:280
 #: ../templates/maintenance/maintenanceForm.jinja2:153
 #: ../templates/settings/settings.jinja2:390
 #: ../templates/settings/settings.jinja2:425
 #: ../templates/settings/settings.jinja2:437
-#: ../templates/workout/workoutMacros.jinja2:542
+#: ../templates/workout/workoutMacros.jinja2:553
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: ../templates/macros.jinja2:281
+#: ../templates/macros.jinja2:289
 msgid "Logout"
 msgstr "Logout"
 
-#: ../templates/macros.jinja2:338 ../templates/settings/settings.jinja2:351
+#: ../templates/macros.jinja2:346 ../templates/settings/settings.jinja2:351
 #: ../templates/workout/workoutChooser.jinja2:86
-#: ../templates/workout/workoutMacros.jinja2:945
-#: ../templates/workout/workoutMacros.jinja2:967
+#: ../templates/workout/workoutMacros.jinja2:987
+#: ../templates/workout/workoutMacros.jinja2:1009
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: ../templates/macros.jinja2:360
+#: ../templates/macros.jinja2:368
 msgid "Save"
 msgstr "Speichern"
 
-#: ../templates/macros.jinja2:360
+#: ../templates/macros.jinja2:368
 msgid "Saving..."
 msgstr "Speichere..."
 
@@ -700,6 +713,141 @@ msgstr "Suchergebnisse"
 msgid "No search results"
 msgstr "Keine Suchergebnisse"
 
+#: ../templates/absence/absenceForm.jinja2:8
+#: ../templates/absence/absenceForm.jinja2:20
+msgid "Edit Absence"
+msgstr "Auszeit bearbeiten"
+
+#: ../templates/absence/absenceForm.jinja2:8
+#: ../templates/absence/absenceForm.jinja2:31
+msgid "New Absence"
+msgstr "Neue Auszeit"
+
+#: ../templates/absence/absenceForm.jinja2:24
+#: ../templates/absence/absenceForm.jinja2:28
+#: ../templates/absence/absences.jinja2:73
+#: ../templates/bodyWeight/bodyWeight.jinja2:158
+#: ../templates/bodyWeight/bodyWeightForm.jinja2:28
+#: ../templates/bodyWeight/bodyWeightForm.jinja2:32
+#: ../templates/equipment/equipmentMacros.jinja2:27
+#: ../templates/equipment/equipmentMacros.jinja2:31
+#: ../templates/equipment/equipmentPresetForm.jinja2:33
+#: ../templates/equipment/equipmentPresetForm.jinja2:39
+#: ../templates/longDistanceTour/longDistanceTourForm.jinja2:92
+#: ../templates/maintenance/maintenanceForm.jinja2:28
+#: ../templates/maintenance/maintenanceForm.jinja2:32
+#: ../templates/maintenanceEvent/maintenanceEventForm.jinja2:29
+#: ../templates/maintenanceEvent/maintenanceEventForm.jinja2:33
+#: ../templates/monthGoal/monthGoalCountForm.jinja2:22
+#: ../templates/monthGoal/monthGoalCountForm.jinja2:26
+#: ../templates/monthGoal/monthGoalDistanceForm.jinja2:22
+#: ../templates/monthGoal/monthGoalDistanceForm.jinja2:26
+#: ../templates/monthGoal/monthGoalDurationForm.jinja2:23
+#: ../templates/monthGoal/monthGoalDurationForm.jinja2:27
+#: ../templates/plannedTour/plannedTourForm.jinja2:26
+#: ../templates/plannedTour/plannedTourForm.jinja2:31
+#: ../templates/settings/settings.jinja2:158
+#: ../templates/settings/settings.jinja2:203 ../templates/user/userForm.jinja2:23
+#: ../templates/user/userForm.jinja2:27
+#: ../templates/workout/workoutBikingForm.jinja2:28
+#: ../templates/workout/workoutBikingForm.jinja2:32
+#: ../templates/workout/workoutFitnessForm.jinja2:29
+#: ../templates/workout/workoutFitnessForm.jinja2:33
+#: ../templates/workout/workoutHikingForm.jinja2:28
+#: ../templates/workout/workoutHikingForm.jinja2:32
+#: ../templates/workout/workoutMacros.jinja2:517
+#: ../templates/workout/workoutMacros.jinja2:858
+#: ../templates/workout/workoutRunningForm.jinja2:28
+#: ../templates/workout/workoutRunningForm.jinja2:32
+msgid "Delete"
+msgstr "Löschen"
+
+#: ../templates/absence/absenceForm.jinja2:27
+#: ../templates/absence/absences.jinja2:72
+msgid "Delete Absence?"
+msgstr "Auszeit löschen?"
+
+#: ../templates/absence/absenceForm.jinja2:27
+#: ../templates/absence/absences.jinja2:72
+msgid "Do you really want to delete this absence?"
+msgstr "Willst du diese Auszeit wirklich löschen?"
+
+#: ../templates/absence/absenceForm.jinja2:28
+#: ../templates/absence/absences.jinja2:73
+#: ../templates/bodyWeight/bodyWeight.jinja2:158
+#: ../templates/bodyWeight/bodyWeightForm.jinja2:32
+#: ../templates/equipment/equipmentMacros.jinja2:31
+#: ../templates/equipment/equipmentPresetForm.jinja2:39
+#: ../templates/longDistanceTour/longDistanceTourForm.jinja2:98
+#: ../templates/longDistanceTour/longDistanceTourForm.jinja2:99
+#: ../templates/maintenance/maintenanceForm.jinja2:32
+#: ../templates/maintenanceEvent/maintenanceEventForm.jinja2:33
+#: ../templates/monthGoal/monthGoalCountForm.jinja2:26
+#: ../templates/monthGoal/monthGoalDistanceForm.jinja2:26
+#: ../templates/monthGoal/monthGoalDurationForm.jinja2:27
+#: ../templates/plannedTour/plannedTourForm.jinja2:31
+#: ../templates/settings/settings.jinja2:158
+#: ../templates/settings/settings.jinja2:203 ../templates/user/userForm.jinja2:27
+#: ../templates/workout/workoutBikingForm.jinja2:32
+#: ../templates/workout/workoutFitnessForm.jinja2:33
+#: ../templates/workout/workoutHikingForm.jinja2:32
+#: ../templates/workout/workoutMacros.jinja2:517
+#: ../templates/workout/workoutRunningForm.jinja2:32
+msgid "Deleting..."
+msgstr "Lösche..."
+
+#: ../templates/absence/absenceForm.jinja2:45
+#: ../templates/absence/absences.jinja2:38
+#: ../templates/equipment/clothes/clothesForm.jinja2:34
+#: ../templates/longDistanceTour/longDistanceTourForm.jinja2:117
+#: ../templates/maintenance/maintenanceForm.jinja2:48
+#: ../templates/monthGoal/monthGoalCountForm.jinja2:41
+#: ../templates/monthGoal/monthGoalCountMultipleForm.jinja2:28
+#: ../templates/monthGoal/monthGoalDistanceForm.jinja2:41
+#: ../templates/monthGoal/monthGoalDistanceMultipleForm.jinja2:28
+#: ../templates/monthGoal/monthGoalDurationForm.jinja2:42
+#: ../templates/monthGoal/monthGoalDurationMultipleForm.jinja2:28
+#: ../templates/plannedTour/plannedTourForm.jinja2:48
+#: ../templates/settings/customFieldsForm.jinja2:62
+#: ../templates/settings/settings.jinja2:135
+msgid "Type"
+msgstr "Typ"
+
+#: ../templates/absence/absenceForm.jinja2:58
+#: ../templates/map/mapMacros.jinja2:307
+msgid "Start date"
+msgstr "Startdatum"
+
+#: ../templates/absence/absenceForm.jinja2:66
+#: ../templates/map/mapMacros.jinja2:311
+msgid "End date"
+msgstr "Enddatum"
+
+#: ../templates/absence/absenceForm.jinja2:76
+#: ../templates/absence/absences.jinja2:41
+msgid "Note"
+msgstr "Notiz"
+
+#: ../templates/absence/absences.jinja2:26
+msgid "No absences yet"
+msgstr "Keine Auszeiten"
+
+#: ../templates/absence/absences.jinja2:39 ../templates/map/mapMacros.jinja2:274
+#: ../templates/map/mapMacros.jinja2:302
+msgid "Date range"
+msgstr "Datumsbereich"
+
+#: ../templates/absence/absences.jinja2:40
+msgid "Days"
+msgstr "Tage"
+
+#: ../templates/absence/absences.jinja2:42
+#: ../templates/bodyWeight/bodyWeight.jinja2:132
+#: ../templates/settings/settings.jinja2:137
+#: ../templates/settings/settings.jinja2:185
+msgid "Action"
+msgstr "Aktion"
+
 #: ../templates/achievement/achievements.jinja2:23
 msgid "Show more"
 msgstr "Mehr anzeigen"
@@ -708,7 +856,7 @@ msgstr "Mehr anzeigen"
 #: ../templates/achievement/annualAchievements.jinja2:62
 #: ../templates/plannedTour/plannedToursMacros.jinja2:87
 #: ../templates/workout/workoutMacros.jinja2:193
-#: ../templates/workout/workoutMacros.jinja2:717
+#: ../templates/workout/workoutMacros.jinja2:728
 msgid "Close"
 msgstr "Schließen"
 
@@ -765,7 +913,7 @@ msgstr "Es wurden noch keine Körpergewichte eingetragen"
 #: ../templates/map/mapLongDistanceTour.jinja2:115
 #: ../templates/map/mapSingleWorkout.jinja2:43
 #: ../templates/map/mapSingleWorkout.jinja2:117
-#: ../templates/workout/workoutMacros.jinja2:369
+#: ../templates/workout/workoutMacros.jinja2:380
 msgid "Date"
 msgstr "Datum"
 
@@ -777,12 +925,6 @@ msgstr "Gewicht"
 msgid "Change"
 msgstr "Differenz"
 
-#: ../templates/bodyWeight/bodyWeight.jinja2:132
-#: ../templates/settings/settings.jinja2:137
-#: ../templates/settings/settings.jinja2:185
-msgid "Action"
-msgstr "Aktion"
-
 #: ../templates/bodyWeight/bodyWeight.jinja2:157
 #: ../templates/bodyWeight/bodyWeightForm.jinja2:31
 msgid "Delete Body Weight Entry?"
@@ -792,64 +934,6 @@ msgstr "Gewichtseintrag löschen?"
 #: ../templates/bodyWeight/bodyWeightForm.jinja2:31
 msgid "Do you really want to delete this body weight entry?"
 msgstr "Willst du diesen Gewichtseintrag wirklich löschen?"
-
-#: ../templates/bodyWeight/bodyWeight.jinja2:158
-#: ../templates/bodyWeight/bodyWeightForm.jinja2:28
-#: ../templates/bodyWeight/bodyWeightForm.jinja2:32
-#: ../templates/equipment/equipmentMacros.jinja2:27
-#: ../templates/equipment/equipmentMacros.jinja2:31
-#: ../templates/equipment/equipmentPresetForm.jinja2:33
-#: ../templates/equipment/equipmentPresetForm.jinja2:39
-#: ../templates/longDistanceTour/longDistanceTourForm.jinja2:92
-#: ../templates/maintenance/maintenanceForm.jinja2:28
-#: ../templates/maintenance/maintenanceForm.jinja2:32
-#: ../templates/maintenanceEvent/maintenanceEventForm.jinja2:29
-#: ../templates/maintenanceEvent/maintenanceEventForm.jinja2:33
-#: ../templates/monthGoal/monthGoalCountForm.jinja2:22
-#: ../templates/monthGoal/monthGoalCountForm.jinja2:26
-#: ../templates/monthGoal/monthGoalDistanceForm.jinja2:22
-#: ../templates/monthGoal/monthGoalDistanceForm.jinja2:26
-#: ../templates/monthGoal/monthGoalDurationForm.jinja2:23
-#: ../templates/monthGoal/monthGoalDurationForm.jinja2:27
-#: ../templates/plannedTour/plannedTourForm.jinja2:26
-#: ../templates/plannedTour/plannedTourForm.jinja2:31
-#: ../templates/settings/settings.jinja2:158
-#: ../templates/settings/settings.jinja2:203 ../templates/user/userForm.jinja2:23
-#: ../templates/user/userForm.jinja2:27
-#: ../templates/workout/workoutBikingForm.jinja2:28
-#: ../templates/workout/workoutBikingForm.jinja2:32
-#: ../templates/workout/workoutFitnessForm.jinja2:29
-#: ../templates/workout/workoutFitnessForm.jinja2:33
-#: ../templates/workout/workoutHikingForm.jinja2:28
-#: ../templates/workout/workoutHikingForm.jinja2:32
-#: ../templates/workout/workoutMacros.jinja2:506
-#: ../templates/workout/workoutMacros.jinja2:847
-#: ../templates/workout/workoutRunningForm.jinja2:28
-#: ../templates/workout/workoutRunningForm.jinja2:32
-msgid "Delete"
-msgstr "Löschen"
-
-#: ../templates/bodyWeight/bodyWeight.jinja2:158
-#: ../templates/bodyWeight/bodyWeightForm.jinja2:32
-#: ../templates/equipment/equipmentMacros.jinja2:31
-#: ../templates/equipment/equipmentPresetForm.jinja2:39
-#: ../templates/longDistanceTour/longDistanceTourForm.jinja2:98
-#: ../templates/longDistanceTour/longDistanceTourForm.jinja2:99
-#: ../templates/maintenance/maintenanceForm.jinja2:32
-#: ../templates/maintenanceEvent/maintenanceEventForm.jinja2:33
-#: ../templates/monthGoal/monthGoalCountForm.jinja2:26
-#: ../templates/monthGoal/monthGoalDistanceForm.jinja2:26
-#: ../templates/monthGoal/monthGoalDurationForm.jinja2:27
-#: ../templates/plannedTour/plannedTourForm.jinja2:31
-#: ../templates/settings/settings.jinja2:158
-#: ../templates/settings/settings.jinja2:203 ../templates/user/userForm.jinja2:27
-#: ../templates/workout/workoutBikingForm.jinja2:32
-#: ../templates/workout/workoutFitnessForm.jinja2:33
-#: ../templates/workout/workoutHikingForm.jinja2:32
-#: ../templates/workout/workoutMacros.jinja2:506
-#: ../templates/workout/workoutRunningForm.jinja2:32
-msgid "Deleting..."
-msgstr "Lösche..."
 
 #: ../templates/bodyWeight/bodyWeight.jinja2:201
 #: ../templates/bodyWeight/bodyWeightForm.jinja2:68
@@ -896,6 +980,14 @@ msgstr "Jahr & Monat auswählen"
 #: ../templates/chart/chartSpeedPerWorkout.jinja2:26
 msgid "Speed in km/h"
 msgstr "Geschwindigkeit in km/h"
+
+#: ../templates/chart/chartCalendar.jinja2:49
+msgid "Absence"
+msgstr "Auszeit"
+
+#: ../templates/chart/chartCalendar.jinja2:52
+msgid "Manage absences"
+msgstr "Auszeiten verwalten"
 
 #: ../templates/chart/chartChooser.jinja2:28
 #: ../templates/chart/chartDistancePerMonth.jinja2:2
@@ -1041,7 +1133,7 @@ msgstr "Aktiv"
 
 #: ../templates/equipment/equipment.jinja2:131
 #: ../templates/equipment/equipmentMacros.jinja2:187
-#: ../templates/workout/workoutMacros.jinja2:752
+#: ../templates/workout/workoutMacros.jinja2:763
 msgid "Disabled"
 msgstr "Deaktiviert"
 
@@ -1071,7 +1163,7 @@ msgstr ""
 #: ../templates/settings/participantsForm.jinja2:51
 #: ../templates/settings/settings.jinja2:134
 #: ../templates/settings/settings.jinja2:184
-#: ../templates/workout/workoutMacros.jinja2:349
+#: ../templates/workout/workoutMacros.jinja2:360
 msgid "Name"
 msgstr "Name"
 
@@ -1109,7 +1201,7 @@ msgstr "Zurücksetzen"
 #: ../templates/maintenance/maintenances.jinja2:127
 #: ../templates/map/mapMacros.jinja2:264
 #: ../templates/plannedTour/plannedToursMacros.jinja2:262
-#: ../templates/workout/workoutMacros.jinja2:718
+#: ../templates/workout/workoutMacros.jinja2:729
 msgid "Apply"
 msgstr "Übernehmen"
 
@@ -1158,7 +1250,7 @@ msgstr "Zurück zur Ausrüstung"
 
 #: ../templates/equipment/equipmentPresets.jinja2:49
 #: ../templates/search/searchMacros.jinja2:106
-#: ../templates/workout/workoutMacros.jinja2:572
+#: ../templates/workout/workoutMacros.jinja2:583
 msgid "selected"
 msgstr "ausgewählt"
 
@@ -1185,21 +1277,6 @@ msgstr "Kleidung bearbeiten"
 #: ../templates/equipment/clothes/clothesForm.jinja2:23
 msgid "New Clothes"
 msgstr "Neue Kleidung"
-
-#: ../templates/equipment/clothes/clothesForm.jinja2:34
-#: ../templates/longDistanceTour/longDistanceTourForm.jinja2:117
-#: ../templates/maintenance/maintenanceForm.jinja2:48
-#: ../templates/monthGoal/monthGoalCountForm.jinja2:41
-#: ../templates/monthGoal/monthGoalCountMultipleForm.jinja2:28
-#: ../templates/monthGoal/monthGoalDistanceForm.jinja2:41
-#: ../templates/monthGoal/monthGoalDistanceMultipleForm.jinja2:28
-#: ../templates/monthGoal/monthGoalDurationForm.jinja2:42
-#: ../templates/monthGoal/monthGoalDurationMultipleForm.jinja2:28
-#: ../templates/plannedTour/plannedTourForm.jinja2:48
-#: ../templates/settings/customFieldsForm.jinja2:62
-#: ../templates/settings/settings.jinja2:135
-msgid "Type"
-msgstr "Typ"
 
 #: ../templates/equipment/custom/customEquipmentForm.jinja2:11
 #: ../templates/equipment/custom/customEquipmentForm.jinja2:23
@@ -1284,6 +1361,7 @@ msgstr "Alle anzeigen (+%(remaining)d)"
 
 #: ../templates/maintenance/maintenance.jinja2:65
 #: ../templates/maintenance/maintenances.jinja2:76
+#: ../templates/workout/workoutMacros.jinja2:929
 msgid "days"
 msgstr "Tage"
 
@@ -1391,7 +1469,7 @@ msgstr "Strecke"
 #: ../templates/map/mapLongDistanceTour.jinja2:119
 #: ../templates/map/mapSingleWorkout.jinja2:49
 #: ../templates/map/mapSingleWorkout.jinja2:125
-#: ../templates/workout/workoutMacros.jinja2:401 ../user/UserEntity.py:84
+#: ../templates/workout/workoutMacros.jinja2:412 ../user/UserEntity.py:84
 msgid "Duration"
 msgstr "Dauer"
 
@@ -1569,18 +1647,6 @@ msgstr "Geplante Kacheln anzeigen"
 #: ../templates/map/mapMacros.jinja2:272 ../templates/map/mapMacros.jinja2:280
 msgid "Years"
 msgstr "Jahre"
-
-#: ../templates/map/mapMacros.jinja2:274 ../templates/map/mapMacros.jinja2:302
-msgid "Date range"
-msgstr "Datumsbereich"
-
-#: ../templates/map/mapMacros.jinja2:307
-msgid "Start date"
-msgstr "Startdatum"
-
-#: ../templates/map/mapMacros.jinja2:311
-msgid "End date"
-msgstr "Enddatum"
 
 #: ../templates/map/mapNotFound.jinja2:18
 msgid "Home"
@@ -1898,7 +1964,7 @@ msgstr "Minimale Dauer"
 #: ../templates/monthGoal/monthGoalDurationForm.jinja2:110
 #: ../templates/monthGoal/monthGoalDurationMultipleForm.jinja2:102
 #: ../templates/monthGoal/monthGoalDurationMultipleForm.jinja2:120
-#: ../templates/workout/workoutMacros.jinja2:414
+#: ../templates/workout/workoutMacros.jinja2:425
 msgid "Minutes"
 msgstr "Minuten"
 
@@ -2008,7 +2074,7 @@ msgstr "nicht abgeschlossen"
 
 #: ../templates/plannedTour/plannedToursMacros.jinja2:166
 #: ../templates/search/searchMacros.jinja2:119
-#: ../templates/workout/workoutMacros.jinja2:390
+#: ../templates/workout/workoutMacros.jinja2:401
 msgid "Distance (in km)"
 msgstr "Strecke (in km)"
 
@@ -2063,7 +2129,7 @@ msgstr "Alle Monate"
 
 #: ../templates/search/searchMacros.jinja2:45
 #: ../templates/settings/settings.jinja2:175
-#: ../templates/workout/workoutMacros.jinja2:525
+#: ../templates/workout/workoutMacros.jinja2:536
 msgid "Participants"
 msgstr "Teilnehmer"
 
@@ -2080,7 +2146,7 @@ msgid "Any equipment"
 msgstr "Beliebige Ausrüstung"
 
 #: ../templates/search/searchMacros.jinja2:110
-#: ../templates/workout/workoutMacros.jinja2:576
+#: ../templates/workout/workoutMacros.jinja2:587
 msgid "Select equipment"
 msgstr "Ausrüstung auswählen"
 
@@ -2197,7 +2263,7 @@ msgstr ""
 "Link wird nach dem Speichern angezeigt)"
 
 #: ../templates/settings/settings.jinja2:84
-#: ../templates/workout/workoutMacros.jinja2:838
+#: ../templates/workout/workoutMacros.jinja2:849
 msgid "Copied"
 msgstr "Kopiert"
 
@@ -2404,108 +2470,112 @@ msgstr "Gemischt"
 msgid "Loading heart rate data..."
 msgstr "Lade Herzfrequenzdaten..."
 
-#: ../templates/workout/workoutMacros.jinja2:377
+#: ../templates/workout/workoutMacros.jinja2:388
 msgid "Start Time"
 msgstr "Startuhrzeit"
 
-#: ../templates/workout/workoutMacros.jinja2:420
+#: ../templates/workout/workoutMacros.jinja2:431
 msgid "Seconds"
 msgstr "Sekunden"
 
-#: ../templates/workout/workoutMacros.jinja2:427 ../user/UserEntity.py:88
+#: ../templates/workout/workoutMacros.jinja2:438 ../user/UserEntity.py:88
 msgid "Average Heart Rate"
 msgstr "Durchschnittliche Herzfrequenz"
 
-#: ../templates/workout/workoutMacros.jinja2:440
+#: ../templates/workout/workoutMacros.jinja2:451
 msgid "Elevation Sum (in m)"
 msgstr "Summe Höhenmeter (in m)"
 
-#: ../templates/workout/workoutMacros.jinja2:453
+#: ../templates/workout/workoutMacros.jinja2:464
 msgid "A FIT file is linked to this workout"
 msgstr "Eine FIT-Datei ist mit diesem Workout verknüpft"
 
-#: ../templates/workout/workoutMacros.jinja2:456
+#: ../templates/workout/workoutMacros.jinja2:467
 msgid "No GPX or FIT file is linked to this workout"
 msgstr "Mit diesem Workout ist keine GPX- oder FIT-Datei verknüpft"
 
-#: ../templates/workout/workoutMacros.jinja2:456
+#: ../templates/workout/workoutMacros.jinja2:467
 msgid "A GPX or FIT file is linked to this workout"
 msgstr "Eine GPX- oder FIT-Datei ist mit diesem Workout verknüpft"
 
-#: ../templates/workout/workoutMacros.jinja2:467
+#: ../templates/workout/workoutMacros.jinja2:478
 msgid "GPX/FIT Track"
 msgstr "GPX/FIT Track"
 
-#: ../templates/workout/workoutMacros.jinja2:505
+#: ../templates/workout/workoutMacros.jinja2:516
 msgid "Delete GPX and FIT Track?"
 msgstr "GPX und FIT Track löschen?"
 
-#: ../templates/workout/workoutMacros.jinja2:505
+#: ../templates/workout/workoutMacros.jinja2:516
 msgid "Do you really want to delete this associated GPX and FIT file?"
 msgstr "Willst du die verknüpfte GPX- und FIT-Datei wirklich löschen?"
 
-#: ../templates/workout/workoutMacros.jinja2:540
+#: ../templates/workout/workoutMacros.jinja2:551
 msgid "Add participants in the "
 msgstr "Hinzufügen von Teilnehmern in den "
 
-#: ../templates/workout/workoutMacros.jinja2:628
-#: ../templates/workout/workoutMacros.jinja2:648
+#: ../templates/workout/workoutMacros.jinja2:639
+#: ../templates/workout/workoutMacros.jinja2:659
 msgid "No equipment available"
 msgstr "Keine Ausrüstung verfügbar"
 
-#: ../templates/workout/workoutMacros.jinja2:664
+#: ../templates/workout/workoutMacros.jinja2:675
 msgid "Presets"
 msgstr "Vorlagen"
 
-#: ../templates/workout/workoutMacros.jinja2:666
+#: ../templates/workout/workoutMacros.jinja2:677
 msgid "no presets available"
 msgstr "keine Vorlagen verfügbar"
 
-#: ../templates/workout/workoutMacros.jinja2:697
+#: ../templates/workout/workoutMacros.jinja2:708
 msgid "Choose Equipment"
 msgstr "Ausrüstung auswählen"
 
-#: ../templates/workout/workoutMacros.jinja2:713
+#: ../templates/workout/workoutMacros.jinja2:724
 msgid "Select all"
 msgstr "Alle auswählen"
 
-#: ../templates/workout/workoutMacros.jinja2:714
+#: ../templates/workout/workoutMacros.jinja2:725
 msgid "De-select all"
 msgstr "Keine auswählen"
 
-#: ../templates/workout/workoutMacros.jinja2:824
+#: ../templates/workout/workoutMacros.jinja2:835
 msgid "Share via link"
 msgstr "Als Link teilen"
 
-#: ../templates/workout/workoutMacros.jinja2:846
+#: ../templates/workout/workoutMacros.jinja2:857
 msgid "Delete shared link?"
 msgstr "Geteilten Link löschen?"
 
-#: ../templates/workout/workoutMacros.jinja2:846
+#: ../templates/workout/workoutMacros.jinja2:857
 msgid "Do you really want to delete this shared link?"
 msgstr "Willst du diesen geteilten Link wirklich löschen?"
 
-#: ../templates/workout/workoutMacros.jinja2:853
+#: ../templates/workout/workoutMacros.jinja2:864
 msgid "Create link"
 msgstr "Link erzeugen"
 
-#: ../templates/workout/workoutMacros.jinja2:864
+#: ../templates/workout/workoutMacros.jinja2:875
 msgid "Based on Planned Tour"
 msgstr "Basiert auf geplanter Tour"
 
-#: ../templates/workout/workoutMacros.jinja2:869
+#: ../templates/workout/workoutMacros.jinja2:880
 msgid "Not based on a Planned Tour"
 msgstr "Basiert auf keiner geplanten Tour"
 
-#: ../templates/workout/workoutMacros.jinja2:871
+#: ../templates/workout/workoutMacros.jinja2:882
 msgid "shared by "
 msgstr "geteilt von "
 
-#: ../templates/workout/workoutMacros.jinja2:933
+#: ../templates/workout/workoutMacros.jinja2:929
+msgid "day"
+msgstr "Tag"
+
+#: ../templates/workout/workoutMacros.jinja2:975
 msgid "Choose year"
 msgstr "Jahr wählen"
 
-#: ../templates/workout/workoutMacros.jinja2:955
+#: ../templates/workout/workoutMacros.jinja2:997
 msgid "Choose month"
 msgstr "Monat wählen"
 
@@ -2514,12 +2584,16 @@ msgstr "Monat wählen"
 msgid "Edit Running Workout"
 msgstr "Lauf Workout bearbeiten"
 
-#: ../templates/workout/workouts.jinja2:53
+#: ../templates/workout/workouts.jinja2:11
+msgid "Could not load heart rate chart."
+msgstr "Die Herzfrequenzdaten konnten nicht geladen werden."
+
+#: ../templates/workout/workouts.jinja2:55
 msgid "Toggle months via arrow keys or press \"0\" for current month"
 msgstr ""
 "Monate mit Pfeiltasten umschalten oder \"0\" für den aktuellen Monat drücken"
 
-#: ../templates/workout/workouts.jinja2:60
+#: ../templates/workout/workouts.jinja2:62
 msgid "Toggle months by swiping left or right"
 msgstr "Nach links oder rechts wischen um Monate umzuschalten"
 
