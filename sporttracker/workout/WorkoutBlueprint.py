@@ -10,6 +10,7 @@ from flask_babel import format_datetime
 from flask_login import current_user, login_required
 
 from sporttracker import Constants
+from sporttracker.absence.AbsenceMonthEntry import get_absence_entries_by_year_and_month
 from sporttracker.equipment.EquipmentService import EquipmentService
 from sporttracker.equipment.presets.EquipmentPresetService import EquipmentPresetService
 from sporttracker.maintenance.MaintenanceEventInstanceEntity import (
@@ -147,7 +148,9 @@ def __get_month_model(
         monthDate.year, monthDate.month, quickFilterState.get_active_workout_types()
     )
 
-    entries = workoutModels + maintenanceEvents
+    absenceEntries = get_absence_entries_by_year_and_month(monthDate.year, monthDate.month)
+
+    entries = workoutModels + maintenanceEvents + absenceEntries
     entries.sort(key=lambda entry: entry.get_date_time(), reverse=True)
 
     return MonthModel(

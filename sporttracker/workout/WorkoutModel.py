@@ -4,6 +4,7 @@ from typing import Any
 
 from pydantic import BaseModel, field_validator
 
+from sporttracker.absence.AbsenceMonthEntry import AbsenceMonthEntry
 from sporttracker.gpx.GpxMetadataEntity import GpxMetadata
 from sporttracker.helpers import DateFormats
 from sporttracker.helpers.DateTimeAccess import DateTimeAccess
@@ -94,7 +95,7 @@ class FitnessWorkoutModel(BaseWorkoutModel):
 @dataclass
 class MonthModel:
     name: str
-    entries: list[DistanceWorkoutModel | FitnessWorkoutModel | MaintenanceEvent]
+    entries: list[DistanceWorkoutModel | FitnessWorkoutModel | MaintenanceEvent | AbsenceMonthEntry]
     goals: list[MonthGoalSummary]
 
 
