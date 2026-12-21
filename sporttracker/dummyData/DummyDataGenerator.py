@@ -9,6 +9,8 @@ from dateutil.relativedelta import relativedelta
 from faker import Faker
 
 from sporttracker import Constants
+from sporttracker.absence.AbsenceEntity import Absence
+from sporttracker.absence.AbsenceType import AbsenceType
 from sporttracker.bodyWeight.BodyWeightEntity import BodyWeight
 from sporttracker.db import db
 from sporttracker.equipment.bike.BikeEntity import Bike
@@ -83,6 +85,8 @@ class DummyDataGenerator:
             plannedTour = self.__generate_demo_planned_tours(user, user2, [1])
             self.__generate_demo_planned_tours(user2, user, [0, 1])
 
+            vacationWithWorkouts = self.__generate_demo_absences(user)
+
             self.__generate_demo_workouts(
                 user=user,
                 workoutType=WorkoutType.BIKING,
@@ -130,6 +134,8 @@ class DummyDataGenerator:
                 distanceMin=6.0,
                 distanceMax=18.0,
             )
+
+            self.__generate_demo_workouts_during_vacation(user, vacationWithWorkouts, equipment[WorkoutType.HIKING])
 
             self.__generate_demo_fitness_workouts(
                 user=user,
@@ -685,6 +691,70 @@ class DummyDataGenerator:
                 long_distance_tour_id=longDistanceTour.id, planned_tour_id=linkedPlannedTourId, order=order
             )
             db.session.add(association)
+            db.session.commit()
+
+    def __generate_demo_absences(self, user: User) -> Absence:
+        LOGGER.debug('Generate dummy absences...')
+
+        firstDayCurrentMonth = self._now.replace(day=1)
+
+        firstDayThreeMonthsAgo = firstDayCurrentMonth - relativedelta(months=3)
+        longVacationStart = firstDayThreeMonthsAgo - timedelta(days=random.randint(4, 7))
+        longVacation = Absence(
+            type=AbsenceType.VACATION,
+            start_date=longVacationStart,
+            end_date=longVacationStart + timedelta(days=13),
+            note='Summer vacation',
+            user_id=user.id,
+        )
+
+        sicknessStart = firstDayCurrentMonth - relativedelta(months=5) + timedelta(days=random.randint(5, 15))
+        sickness = Absence(
+            type=AbsenceType.SICKNESS,
+            start_date=sicknessStart,
+            end_date=sicknessStart + timedelta(days=random.randint(3, 5)),
+            note='Flu',
+            user_id=user.id,
+        )
+
+        shortVacationStart = firstDayCurrentMonth - relativedelta(months=1) + relativedelta(day=19)
+        shortVacation = Absence(
+            type=AbsenceType.VACATION,
+            start_date=shortVacationStart,
+            end_date=shortVacationStart + timedelta(days=6),
+            note=None,
+            user_id=user.id,
+        )
+
+        db.session.add_all([longVacation, sickness, shortVacation])
+        db.session.commit()
+        return shortVacation
+
+    def __generate_demo_workouts_during_vacation(
+        self, user: User, vacation: Absence, equipment: list[Equipment]
+    ) -> None:
+        LOGGER.debug('Generate dummy workouts during vacation...')
+
+        fake = Faker()
+
+        for _ in range(2):
+            distance = round(random.uniform(8.0, 16.0), 2)
+
+            workout = DistanceWorkout(
+                type=WorkoutType.HIKING,
+                name=random.choice(self.WORKOUT_NAMES),
+                start_time=fake.date_time_between_dates(vacation.start_date, vacation.end_date),
+                duration=distance / self.AVERAGE_SPEED_IN_KMH_HIKING * 60 * 60,
+                distance=distance * 1000,
+                average_heart_rate=random.randint(85, 160),
+                elevation_sum=random.randint(17, 650),
+                user_id=user.id,
+                custom_fields={},
+                share_code=None,
+            )
+            self.__assign_demo_equipment(workout, equipment)
+
+            db.session.add(workout)
             db.session.commit()
 
     def __generate_demo_body_weight(self, user) -> None:
