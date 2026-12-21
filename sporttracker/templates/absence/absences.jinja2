@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>SportTracker - {{ gettext('Absences') }}</title>
+        {% import 'macros.jinja2' as macros with context %}
+        {{ macros.header() }}
+    </head>
+    <body class="bg-dark text-light">
+        {{ macros.navbar('absences') }}
+        <div id="main" class="center-align">
+            <section class="py-5 text-center container">
+                <div class="row">
+                    <div class="col col-12 mx-auto">
+                        {% call macros.headline(gettext('Absences'), url_for('absences.add')) %}
+                            <span class="material-symbols-outlined filled fs-1">event_busy</span>
+                        {% endcall %}
+                    </div>
+                </div>
+
+                {% if not absencesByYear %}
+                    <div class="row mt-3">
+                        <div class="col col-12 mx-auto d-flex align-items-center justify-content-center">
+                            <span class="material-symbols-outlined fs-4 me-2">info</span>
+                            <span>{{ gettext('No absences yet') }}</span>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% for year, absences in absencesByYear.items() %}
+                    <div class="row mt-4">
+                        <div class="col col-xxl-8 col-lg-10 col-sm-12 mx-auto">
+                            <h3 class="text-start">{{ year }}</h3>
+                            <table class="table table-dark table-striped text-start align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>{{ gettext('Type') }}</th>
+                                        <th>{{ gettext('Date range') }}</th>
+                                        <th>{{ gettext('Days') }}</th>
+                                        <th>{{ gettext('Note') }}</th>
+                                        <th class="text-center">{{ gettext('Action') }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for absence in absences %}
+                                        <tr>
+                                            <td>
+                                                <span class="d-flex align-items-center">
+                                                    <span class="material-symbols-outlined filled fs-5 me-2">{{ absence.type.icon }}</span>{{ absence.type.get_localized_name() }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                {% if absence.start_date == absence.end_date %}
+                                                    {{ absence.start_date | format_date }}
+                                                {% else %}
+                                                    {{ absence.start_date | format_date }} &ndash; {{ absence.end_date | format_date }}
+                                                {% endif %}
+                                            </td>
+                                            <td>{{ absence.get_number_of_days() }}</td>
+                                            <td class="text-break">{% if absence.note %}{{ absence.note | e }}{% endif %}</td>
+                                            <td class="text-center text-nowrap">
+                                                <a href="{{ url_for('absences.edit', absence_id=absence.id) }}"
+                                                   class="link-light text-decoration-none">
+                                                    <span class="p-1 fs-5 material-symbols-outlined filled">edit</span>
+                                                </a>
+                                                <a href="" class="link-light text-decoration-none"
+                                                   data-bs-toggle="modal" data-bs-target="#delete-modal-{{ absence.id }}">
+                                                    <span class="p-1 fs-5 material-symbols-outlined filled">delete</span>
+                                                </a>
+
+                                                {% call macros.deleteModal(gettext('Delete Absence?'), gettext('Do you really want to delete this absence?'), absence.id) %}
+                                                    {{ macros.buttonSubmitAutomaticallyDisabled(classes='btn btn-danger button-delete-modal-action', icon='delete', text=gettext('Delete'), disabledText=gettext('Deleting...'), dataUrl=url_for('absences.delete', absence_id=absence.id)) }}
+                                                {% endcall %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                {% endfor %}
+            </section>
+        </div>
+
+        {{ macros.scripts() }}
+    </body>
+</html>

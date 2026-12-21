@@ -194,6 +194,16 @@
                         {{ materialize_icon('time', 'schedule') }}
                         {{ fontawesome_icon('body weight', 'fa-weight-scale') }}
                     {% endcall %}
+
+                    {% call group('absence form') %}
+                        {{ materialize_icon('absence', 'event_busy', true) }}
+                        {{ materialize_icon('absence type', 'label') }}
+                        {{ materialize_icon('sickness', 'medical_services', true) }}
+                        {{ materialize_icon('vacation', 'travel', true) }}
+                        {{ materialize_icon('start date', 'event', true) }}
+                        {{ materialize_icon('end date', 'event', true) }}
+                        {{ materialize_icon('note', 'article', true) }}
+                    {% endcall %}
                 </div>
 
                 <div class="d-flex flex-column justify-content-between">
@@ -313,6 +323,7 @@
                         {{ materialize_icon('more', 'format_list_bulleted') }}
                         {{ materialize_icon('about', 'info') }}
                         {{ materialize_icon('tile hunting', 'explore') }}
+                        {{ materialize_icon('absences', 'event_busy', true) }}
                         {{ materialize_icon('profile', 'person', true) }}
                         {{ materialize_icon('settings', 'settings', true) }}
                         {{ materialize_icon('users', 'groups', true) }}

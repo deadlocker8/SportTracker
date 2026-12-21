@@ -18,6 +18,7 @@ from TheCodeLabs_BaseUtils.DefaultLogger import DefaultLogger
 from TheCodeLabs_FlaskUtils import FlaskBaseApp
 
 from sporttracker import Constants
+from sporttracker.absence import AbsenceBlueprint
 from sporttracker.achievement import AchievementBlueprint, AnnualAchievementBlueprint
 from sporttracker.api import Api
 from sporttracker.api.Api import API_BLUEPRINT_NAME
@@ -353,6 +354,7 @@ class SportTracker(FlaskBaseApp):
         app.register_blueprint(MonthGoalsCountBlueprint.construct_blueprint())
         app.register_blueprint(MonthGoalsDurationBlueprint.construct_blueprint())
         app.register_blueprint(BodyWeightBlueprint.construct_blueprint())
+        app.register_blueprint(AbsenceBlueprint.construct_blueprint())
         app.register_blueprint(
             ChartBlueprint.construct_blueprint(
                 app.config['NEW_VISITED_TILE_CACHE'],
