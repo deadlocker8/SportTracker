@@ -10,3 +10,4 @@
 - [ ] update README
 - [ ] update changelog
 - [ ] update screenshots
+- [ ] update website
