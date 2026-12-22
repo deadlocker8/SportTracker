@@ -44,7 +44,7 @@
                             <div class="mb-3">
                                 <label for="absence-type" class="form-label input-field-margin">{{ gettext('Type') }}</label>
                                 <div class="d-flex align-items-center">
-                                    <span class="material-symbols-outlined me-3">label</span>
+                                    <span class="material-symbols-outlined filled me-3">label</span>
                                     <select class="form-select" id="absence-type" name="type" required="required">
                                         {% for absenceType in absenceTypes %}
                                             <option value="{{ absenceType.name }}" {% if absence.type == absenceType.name %}selected{% endif %}>{{ absenceType.get_localized_name() }}</option>
