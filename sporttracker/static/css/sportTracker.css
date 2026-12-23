@@ -157,6 +157,15 @@ body {
     outline-offset: -3px;
 }
 
+.month-goal-absence-reduction-icon {
+    color: var(--color-absence);
+    cursor: help;
+}
+
+.month-goal-value-side {
+    flex: 1 1 0;
+}
+
 .calendar-cell[data-bs-toggle="tooltip"]:hover {
     cursor: pointer;
 }

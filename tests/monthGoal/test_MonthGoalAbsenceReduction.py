@@ -146,6 +146,7 @@ class TestMonthGoalAbsenceReductionIntegration:
             assert summary.actual_distance == 83
             assert summary.percentage == pytest.approx(83 / 166 * 100)
             assert summary.color == 'bg-warning'
+            assert summary.get_absence_reduction_info() == 'Goal reduced from 200.0 km due to 5 absence days'
 
     def test_all_goal_types_are_rounded_down_to_their_unit(self, app):
         with app.test_request_context():

@@ -4,14 +4,14 @@ from dataclasses import dataclass
 from datetime import date
 from typing import ClassVar
 
-from flask_babel import format_datetime
+from flask_babel import format_datetime, ngettext
 from flask_login import current_user
 from sqlalchemy import Integer
 from sqlalchemy.orm import Mapped, mapped_column
 
 from sporttracker.absence.AbsenceMonthEntry import get_number_of_absence_days_by_year_and_month
 from sporttracker.db import db
-from sporttracker.helpers.Helpers import format_duration
+from sporttracker.helpers.Helpers import format_decimal, format_duration
 from sporttracker.workout.WorkoutEntity import get_workouts_by_year_and_month_by_type
 from sporttracker.workout.WorkoutType import WorkoutType
 
@@ -57,8 +57,20 @@ class MonthGoalSummary(ABC):
     def is_reduced_by_absences(self) -> bool:
         return self.absence_days > 0
 
+    def get_absence_reduction_info(self) -> str:
+        return ngettext(
+            'Goal reduced from %(original)s due to %(num)d absence day',
+            'Goal reduced from %(original)s due to %(num)d absence days',
+            self.absence_days,
+            original=self.get_original_goal_perfect_formatted(),
+        )
+
     @abstractmethod
     def get_actual_value_formatted(self) -> str:
+        pass
+
+    @abstractmethod
+    def get_original_goal_perfect_formatted(self) -> str:
         pass
 
 
@@ -84,6 +96,9 @@ class MonthGoalDistanceSummary(MonthGoalSummary):
         else:
             return f'{value} km'
 
+    def get_original_goal_perfect_formatted(self) -> str:
+        return f'{format_decimal(self.original_goal_distance_perfect, decimals=1)} km'
+
 
 @dataclass
 class MonthGoalCountSummary(MonthGoalSummary):
@@ -100,6 +115,9 @@ class MonthGoalCountSummary(MonthGoalSummary):
     def get_actual_value_formatted(self) -> str:
         return f'{self.actual_count} / {self.goal_count_perfect}'
 
+    def get_original_goal_perfect_formatted(self) -> str:
+        return f'{int(self.original_goal_count_perfect)}x'
+
 
 @dataclass
 class MonthGoalDurationSummary(MonthGoalSummary):
@@ -115,6 +133,9 @@ class MonthGoalDurationSummary(MonthGoalSummary):
 
     def get_actual_value_formatted(self) -> str:
         return f'{format_duration(int(self.actual_duration))} h'
+
+    def get_original_goal_perfect_formatted(self) -> str:
+        return f'{format_duration(int(self.original_goal_duration_perfect))} h'
 
 
 class MonthGoal(db.Model):  # type: ignore[name-defined]

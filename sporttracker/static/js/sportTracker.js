@@ -270,6 +270,11 @@ document.addEventListener('DOMContentLoaded', function()
         checkboxSearchFilterAnyParticipant.addEventListener('click', toggleParticipantCheckboxes);
         toggleParticipantCheckboxes();
     }
+
+    document.querySelectorAll('.month-goal-absence-reduction-icon[data-bs-toggle="tooltip"]').forEach(function(element)
+    {
+        new bootstrap.Tooltip(element);
+    });
 });
 
 function toggleFitFileImport(buttonImportFromFitFile, disable)

@@ -4,20 +4,41 @@
     </div>
 {%- endmacro %}
 
-{% macro render_month_goal_distance(goalSummary) -%}
-    <div class="fs-5">{{ goalSummary.actual_distance | format_decimal }}/{{ goalSummary.goal_distance_perfect | format_decimal }}
-        km
+{% macro render_month_goal_absence_reduction_icon(goalSummary, fontSize='fs-5') -%}
+    {% if goalSummary.is_reduced_by_absences() %}
+        <span class="material-symbols-outlined filled {{ fontSize }} ms-2 month-goal-absence-reduction-icon"
+              data-bs-toggle="tooltip"
+              data-bs-title="{{ goalSummary.get_absence_reduction_info() | e }}">event_busy</span>
+    {% endif %}
+{%- endmacro %}
+
+{% macro render_month_goal_value(goalSummary) -%}
+    {# value is centered, absence reduction icon is aligned to the right #}
+    <div class="fs-5 d-flex align-items-center">
+        <div class="month-goal-value-side"></div>
+        <div>{{ caller() }}</div>
+        <div class="month-goal-value-side d-flex justify-content-end">
+            {{ render_month_goal_absence_reduction_icon(goalSummary) }}
+        </div>
     </div>
+{%- endmacro %}
+
+{% macro render_month_goal_distance(goalSummary) -%}
+    {% call render_month_goal_value(goalSummary) %}
+        {{ goalSummary.actual_distance | format_decimal }}/{{ goalSummary.goal_distance_perfect | format_decimal }} km
+    {% endcall %}
 {%- endmacro %}
 
 {% macro render_month_goal_count(goalSummary) -%}
-    <div class="fs-5">{{ goalSummary.actual_count }}/{{ goalSummary.goal_count_perfect }}</div>
+    {% call render_month_goal_value(goalSummary) %}
+        {{ goalSummary.actual_count }}/{{ goalSummary.goal_count_perfect }}
+    {% endcall %}
 {%- endmacro %}
 
 {% macro render_month_goal_duration(goalSummary) -%}
-    <div class="fs-5">{{ goalSummary.actual_duration | format_duration }}/{{ goalSummary.goal_duration_perfect | format_duration }}
-        h
-    </div>
+    {% call render_month_goal_value(goalSummary) %}
+        {{ goalSummary.actual_duration | format_duration }}/{{ goalSummary.goal_duration_perfect | format_duration }} h
+    {% endcall %}
 {%- endmacro %}
 
 {% macro render_month_goal_distance_summary_card_large(goalSummary) -%}
