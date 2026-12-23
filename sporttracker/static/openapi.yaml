@@ -641,6 +641,20 @@ components:
           type: number
           format: float
           example: 200.0
+        distance_minimum_reduced:
+          type: number
+          format: float
+          example: 83000.0
+          description: Minimum goal reduced by absences. Equal to distance_minimum if the goal is not reduced.
+        distance_perfect_reduced:
+          type: number
+          format: float
+          example: 166000.0
+          description: Perfect goal reduced by absences. Equal to distance_perfect if the goal is not reduced.
+        absence_days:
+          type: integer
+          example: 5
+          description: Number of absence days in this month that reduce the goal (only absence types enabled in the user settings are considered). 0 if the goal is not reduced.
 
     MonthGoalCountFormModel:
       type: object
@@ -692,6 +706,18 @@ components:
         count_perfect:
           type: integer
           example: 5
+        count_minimum_reduced:
+          type: integer
+          example: 2
+          description: Minimum goal reduced by absences. Equal to count_minimum if the goal is not reduced.
+        count_perfect_reduced:
+          type: integer
+          example: 4
+          description: Perfect goal reduced by absences. Equal to count_perfect if the goal is not reduced.
+        absence_days:
+          type: integer
+          example: 5
+          description: Number of absence days in this month that reduce the goal (only absence types enabled in the user settings are considered). 0 if the goal is not reduced.
 
     MonthGoalDurationFormModel:
       type: object
@@ -743,6 +769,18 @@ components:
         count_perfect:
           type: integer
           example: 5
+        duration_minimum_reduced:
+          type: integer
+          example: 0
+          description: Minimum goal reduced by absences. Equal to duration_minimum if the goal is not reduced.
+        duration_perfect_reduced:
+          type: integer
+          example: 120
+          description: Perfect goal reduced by absences. Equal to duration_perfect if the goal is not reduced.
+        absence_days:
+          type: integer
+          example: 5
+          description: Number of absence days in this month that reduce the goal (only absence types enabled in the user settings are considered). 0 if the goal is not reduced.
 
     ResponseId:
       type: object

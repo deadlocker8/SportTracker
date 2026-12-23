@@ -150,6 +150,18 @@ class MonthGoal(db.Model):  # type: ignore[name-defined]
     def get_summary(self) -> MonthGoalSummary:
         pass
 
+    @abstractmethod
+    def get_reduced_minimum(self, reduction: MonthGoalAbsenceReduction) -> int:
+        """
+        Returns the minimum goal reduced by the given absence reduction.
+        """
+
+    @abstractmethod
+    def get_reduced_perfect(self, reduction: MonthGoalAbsenceReduction) -> int:
+        """
+        Returns the perfect goal reduced by the given absence reduction.
+        """
+
     def get_absence_reduction(self) -> MonthGoalAbsenceReduction:
         __, daysInMonth = calendar.monthrange(self.year, self.month)
         absenceDays = get_number_of_absence_days_by_year_and_month(
@@ -170,8 +182,8 @@ class MonthGoalDistance(MonthGoal):
             actualDistance = sum([t.distance for t in workouts])
 
         reduction = self.get_absence_reduction()
-        distanceMinimum = reduction.reduce(self.distance_minimum, unit=1000)
-        distancePerfect = reduction.reduce(self.distance_perfect, unit=1000)
+        distanceMinimum = self.get_reduced_minimum(reduction)
+        distancePerfect = self.get_reduced_perfect(reduction)
 
         color = self.__determine_color(actualDistance, distanceMinimum, distancePerfect)
         name = format_datetime(date(year=self.year, month=self.month, day=1), format='MMMM yyyy')
@@ -189,6 +201,12 @@ class MonthGoalDistance(MonthGoal):
             color=color,
             absence_days=reduction.absence_days,
         )
+
+    def get_reduced_minimum(self, reduction: MonthGoalAbsenceReduction) -> int:
+        return reduction.reduce(self.distance_minimum, unit=1000)  # full kilometers
+
+    def get_reduced_perfect(self, reduction: MonthGoalAbsenceReduction) -> int:
+        return reduction.reduce(self.distance_perfect, unit=1000)  # full kilometers
 
     @staticmethod
     def __determine_color(actualDistance: float, distanceMinimum: int, distancePerfect: int) -> str:
@@ -224,8 +242,8 @@ class MonthGoalCount(MonthGoal):
             actualCount = len(workouts)
 
         reduction = self.get_absence_reduction()
-        countMinimum = reduction.reduce(self.count_minimum)
-        countPerfect = reduction.reduce(self.count_perfect)
+        countMinimum = self.get_reduced_minimum(reduction)
+        countPerfect = self.get_reduced_perfect(reduction)
 
         color = self.__determine_color(actualCount, countMinimum, countPerfect)
         name = format_datetime(date(year=self.year, month=self.month, day=1), format='MMMM yyyy')
@@ -243,6 +261,12 @@ class MonthGoalCount(MonthGoal):
             color=color,
             absence_days=reduction.absence_days,
         )
+
+    def get_reduced_minimum(self, reduction: MonthGoalAbsenceReduction) -> int:
+        return reduction.reduce(self.count_minimum)
+
+    def get_reduced_perfect(self, reduction: MonthGoalAbsenceReduction) -> int:
+        return reduction.reduce(self.count_perfect)
 
     @staticmethod
     def __determine_color(actualCount: float, countMinimum: int, countPerfect: int) -> str:
@@ -281,8 +305,8 @@ class MonthGoalDuration(MonthGoal):
             actualDuration = sum([t.duration for t in workouts])
 
         reduction = self.get_absence_reduction()
-        durationMinimum = reduction.reduce(self.duration_minimum, unit=60)
-        durationPerfect = reduction.reduce(self.duration_perfect, unit=60)
+        durationMinimum = self.get_reduced_minimum(reduction)
+        durationPerfect = self.get_reduced_perfect(reduction)
 
         color = self.__determine_color(actualDuration, durationMinimum, durationPerfect)
         name = format_datetime(date(year=self.year, month=self.month, day=1), format='MMMM yyyy')
@@ -300,6 +324,12 @@ class MonthGoalDuration(MonthGoal):
             color=color,
             absence_days=reduction.absence_days,
         )
+
+    def get_reduced_minimum(self, reduction: MonthGoalAbsenceReduction) -> int:
+        return reduction.reduce(self.duration_minimum, unit=60)  # full minutes
+
+    def get_reduced_perfect(self, reduction: MonthGoalAbsenceReduction) -> int:
+        return reduction.reduce(self.duration_perfect, unit=60)  # full minutes
 
     @staticmethod
     def __determine_color(actualDuration: int, durationMinimum: int, durationPerfect: int) -> str:

@@ -9,6 +9,9 @@ class MonthGoalDistanceApiModel:
     month: int
     distance_minimum: float
     distance_perfect: float
+    distance_minimum_reduced: float
+    distance_perfect_reduced: float
+    absence_days: int
 
 
 @dataclass
@@ -19,6 +22,9 @@ class MonthGoalCountApiModel:
     month: int
     count_minimum: int
     count_perfect: int
+    count_minimum_reduced: int
+    count_perfect_reduced: int
+    absence_days: int
 
 
 @dataclass
@@ -29,6 +35,9 @@ class MonthGoalDurationApiModel:
     month: int
     duration_minimum: int
     duration_perfect: int
+    duration_minimum_reduced: int
+    duration_perfect_reduced: int
+    absence_days: int
 
 
 @dataclass
