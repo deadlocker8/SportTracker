@@ -107,6 +107,55 @@
     </div>
 {%- endmacro %}
 
+{% macro settings_monthGoals() -%}
+    <div class="row mt-5 text-start">
+        <div class="col col-11 col-md-9 mx-auto">
+            {% call macros.headline(gettext('Month Goals'), '', 'fs-3') %}
+                <span class="material-symbols-outlined filled fs-2">flag</span>
+            {% endcall %}
+
+            <form role="form" action="{{ url_for('settings.editSelfMonthGoals') }}" method="post"
+                  onsubmit="return automaticallyDisableButtonsOnFormSubmit(this);"
+                  class="mt-5">
+                <div class="mb-4">
+                    <div class="d-flex align-items-center">
+                        <span class="material-symbols-outlined me-3">info</span>
+                        <span>{{ gettext('Month goals can be reduced automatically in proportion to the number of absence days in the month.<br>Example: 6 absence days in a month with 30 days will reduce the goal by 20 %%.') }}</span>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="d-flex align-items-center">
+                        <span class="material-symbols-outlined filled me-3">medical_services</span>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                   id="isMonthGoalAdaptedToSickness"
+                                   name="isMonthGoalAdaptedToSickness"
+                                   {% if current_user.isMonthGoalAdaptedToSickness %}checked{% endif %}/>
+                            <label class="form-check-label" for="isMonthGoalAdaptedToSickness">{{ gettext('Automatically reduce month goals for sickness') }}</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="d-flex align-items-center">
+                        <span class="material-symbols-outlined filled me-3">travel</span>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                   id="isMonthGoalAdaptedToVacation"
+                                   name="isMonthGoalAdaptedToVacation"
+                                   {% if current_user.isMonthGoalAdaptedToVacation %}checked{% endif %}/>
+                            <label class="form-check-label" for="isMonthGoalAdaptedToVacation">{{ gettext('Automatically reduce month goals for vacation') }}</label>
+                        </div>
+                    </div>
+                </div>
+
+                {{ macros.buttonSubmitAutomaticallyDisabled(classes='input-field-margin') }}
+            </form>
+        </div>
+    </div>
+{%- endmacro %}
+
 {% macro settings_customFields() -%}
     <div class="row mt-5 text-start">
         <div class="col col-11 col-md-9 mx-auto">
@@ -455,6 +504,10 @@
                 <hr class="mt-5"/>
 
                 {{ settings_tileHunting() }}
+
+                <hr class="mt-5"/>
+
+                {{ settings_monthGoals() }}
 
                 <hr class="mt-5"/>
 

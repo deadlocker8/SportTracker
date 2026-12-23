@@ -55,6 +55,11 @@ class EditSelfTileHuntingFormModel(BaseModel):
     isTileHuntingShowPlannedTilesActivated: bool | None = None
 
 
+class EditSelfMonthGoalsFormModel(BaseModel):
+    isMonthGoalAdaptedToSickness: bool | None = None
+    isMonthGoalAdaptedToVacation: bool | None = None
+
+
 class EditSelfBodyHeightFormModel(BaseModel):
     height: str | None = None  # cm
 
@@ -220,6 +225,27 @@ def construct_blueprint():
             f'"isTileHuntingAccessActivated": {bool(form.isTileHuntingAccessActivated)}, '
             f'"tileHuntingShareCode": {user.tileHuntingShareCode}, '
             f'"isTileHuntingShowPlannedTilesActivated": {bool(user.isTileHuntingShowPlannedTilesActivated)}'
+        )
+        db.session.commit()
+
+        return redirect(url_for('settings.settingsShow'))
+
+    @settings.route('/editSelfMonthGoals', methods=['POST'])
+    @login_required
+    @validate()
+    def editSelfMonthGoals(form: EditSelfMonthGoalsFormModel):
+        user = User.query.filter(User.id == current_user.id).first()
+
+        if user is None:
+            abort(404)
+
+        user.isMonthGoalAdaptedToSickness = bool(form.isMonthGoalAdaptedToSickness)
+        user.isMonthGoalAdaptedToVacation = bool(form.isMonthGoalAdaptedToVacation)
+
+        LOGGER.debug(
+            f'Updated month goal settings for user: {user.username} to '
+            f'"isMonthGoalAdaptedToSickness": {user.isMonthGoalAdaptedToSickness}, '
+            f'"isMonthGoalAdaptedToVacation": {user.isMonthGoalAdaptedToVacation}'
         )
         db.session.commit()
 
