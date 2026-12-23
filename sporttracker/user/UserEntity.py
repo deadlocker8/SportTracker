@@ -49,6 +49,8 @@ class User(UserMixin, db.Model):  # type: ignore[name-defined]
     isTileHuntingShowPlannedTilesActivated: Mapped[bool] = mapped_column(Boolean, nullable=False)
     annualAchievementsReminderYear: Mapped[int] = mapped_column(Integer, nullable=False)
     height: Mapped[int] = mapped_column(Integer, nullable=True)  # cm
+    isMonthGoalAdaptedToSickness: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    isMonthGoalAdaptedToVacation: Mapped[bool] = mapped_column(Boolean, nullable=False)
 
     def __repr__(self):
         return (
@@ -63,6 +65,8 @@ class User(UserMixin, db.Model):  # type: ignore[name-defined]
             f'isTileHuntingShowPlannedTilesActivated: {self.isTileHuntingShowPlannedTilesActivated}, '
             f'annualAchievementsReminderYear: {self.annualAchievementsReminderYear}, '
             f'height: {self.height}, '
+            f'isMonthGoalAdaptedToSickness: {self.isMonthGoalAdaptedToSickness}, '
+            f'isMonthGoalAdaptedToVacation: {self.isMonthGoalAdaptedToVacation}, '
             ')'
         )
 
@@ -111,6 +115,8 @@ def create_user(username: str, password: str, isAdmin: bool, language: Language,
         isTileHuntingShowPlannedTilesActivated=True,
         annualAchievementsReminderYear=currentYear,
         height=None,
+        isMonthGoalAdaptedToSickness=False,
+        isMonthGoalAdaptedToVacation=False,
     )
     db.session.add(user)
     db.session.commit()
