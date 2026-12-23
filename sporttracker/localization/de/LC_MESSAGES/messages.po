@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 00:21+0100\n"
-"PO-Revision-Date: 2026-12-22 00:26+0100\n"
+"POT-Creation-Date: 2026-12-23 23:16+0100\n"
+"PO-Revision-Date: 2026-12-23 23:19+0100\n"
 "Last-Translator: \n"
 "Language-Team: de <LL@li.org>\n"
 "Language: de\n"
@@ -137,13 +137,13 @@ msgstr "Anzahl Workouts"
 #: ../templates/monthGoal/monthGoalDurationForm.jinja2:103
 #: ../templates/monthGoal/monthGoalDurationMultipleForm.jinja2:95
 #: ../templates/monthGoal/monthGoalDurationMultipleForm.jinja2:113
-#: ../templates/workout/workoutMacros.jinja2:418
+#: ../templates/workout/workoutMacros.jinja2:419
 msgid "Hours"
 msgstr "Stunden"
 
 #: ../achievement/AnnualAchievementBlueprint.py:302
 #: ../templates/chart/chartAverageSpeed.jinja2:2
-#: ../templates/chart/chartChooser.jinja2:42 ../user/UserEntity.py:86
+#: ../templates/chart/chartChooser.jinja2:42 ../user/UserEntity.py:99
 msgid "Average Speed"
 msgstr "Durchschnittliche Geschwindigkeit"
 
@@ -153,7 +153,7 @@ msgid "Unknown user"
 msgstr "Unbekannter Nutzer"
 
 #: ../authentication/AuthenticationBlueprint.py:36
-#: ../user/SettingsBlueprint.py:152 ../user/UserBlueprint.py:76
+#: ../user/SettingsBlueprint.py:157 ../user/UserBlueprint.py:76
 #: ../user/UserBlueprint.py:136
 msgid "Password must not be empty"
 msgstr "Passwort darf nicht leer sein"
@@ -301,6 +301,13 @@ msgstr "Unbekannte Etappentour"
 msgid "Stage"
 msgstr "Etappe"
 
+#: ../monthGoal/MonthGoalEntity.py:62
+#, python-format
+msgid "Goal reduced from %(original)s due to %(num)d absence day"
+msgid_plural "Goal reduced from %(original)s due to %(num)d absence days"
+msgstr[0] "Ziel aufgrund von %(num)d Fehltagen von %(original)s reduziert"
+msgstr[1] "Ziel aufgrund von %(num)d Auszeittagen von %(original)s reduziert"
+
 #: ../monthGoal/MonthGoalsCountBlueprint.py:75
 #: ../monthGoal/MonthGoalsDistanceBlueprint.py:75
 #: ../monthGoal/MonthGoalsDurationBlueprint.py:99
@@ -346,82 +353,87 @@ msgstr ""
 msgid "{month} is now your best {workoutType} month with {distance} km"
 msgstr "{month} ist jetzt dein bester {workoutType} Monat mit {distance} km"
 
-#: ../notification/NotificationService.py:213
+#: ../notification/NotificationService.py:209
+#, python-brace-format
+msgid "Note: {absenceReductionInfo}"
+msgstr "Hinweis: {absenceReductionInfo}"
+
+#: ../notification/NotificationService.py:219
 msgid "distance month goal"
 msgstr "Streckenziel"
 
-#: ../notification/NotificationService.py:224
+#: ../notification/NotificationService.py:231
 msgid "count month goal"
 msgstr "Anzahlziel"
 
-#: ../notification/NotificationService.py:235
+#: ../notification/NotificationService.py:243
 msgid "duration month goal"
 msgstr "Zeitziel"
 
-#: ../notification/NotificationService.py:255
+#: ../notification/NotificationService.py:265
 #, python-brace-format
 msgid "You completed your {workoutType} {goalName} \"{goalPerfect}\" for {date}"
 msgstr ""
 "Du hast dein {workoutType} {goalName} \"{goalPerfect}\" für {date} "
 "abgeschlossen."
 
-#: ../notification/NotificationService.py:289
+#: ../notification/NotificationService.py:299
 #, python-brace-format
 msgid "You completed a new duration record with {duration} h in one {workoutType}"
 msgstr ""
 "Du hast einen neuen Zeitrekord mit {duration} Stunden in einem {workoutType} "
 "aufgestellt."
 
-#: ../notification/NotificationService.py:318
+#: ../notification/NotificationService.py:328
 #, python-brace-format
 msgid "{month} is now your best {workoutType} month with {duration} h"
 msgstr "{month} ist jetzt dein bester {workoutType} Monat mit {duration} h"
 
-#: ../notification/NotificationService.py:335
 #: ../notification/NotificationService.py:345
+#: ../notification/NotificationService.py:355
 #, python-brace-format
 msgid "{owner} has shared the planned tour \"{tour_name}\" with you"
 msgstr "{owner} hat die geplante Tour \"{tour_name}\" mit dir geteilt"
 
-#: ../notification/NotificationService.py:347
+#: ../notification/NotificationService.py:357
 #, python-brace-format
 msgid "{owner} has updated the planned tour \"{tour_name}\""
 msgstr "{owner} hat die geplante Tour \"{tour_name}\" bearbeitet"
 
-#: ../notification/NotificationService.py:349
+#: ../notification/NotificationService.py:359
 #, python-brace-format
 msgid "{owner} has revoked your access to the planned tour \"{tour_name}\""
 msgstr ""
 "{owner} hat deinen Zugriff auf die geplante Tour \"{tour_name}\" zurückgezogen"
 
-#: ../notification/NotificationService.py:355
+#: ../notification/NotificationService.py:365
 #, python-brace-format
 msgid "{owner} has deleted the planned tour \"{tour_name}\""
 msgstr "{owner} hat die geplante Tour \"{tour_name}\" gelöscht"
 
-#: ../notification/NotificationService.py:363
 #: ../notification/NotificationService.py:373
+#: ../notification/NotificationService.py:383
 #, python-brace-format
 msgid "{owner} has shared the long-distance tour \"{tour_name}\" with you"
 msgstr "{owner} hat die Etappentour \"{tour_name}\" mit dir geteilt"
 
-#: ../notification/NotificationService.py:375
+#: ../notification/NotificationService.py:385
 #, python-brace-format
 msgid "{owner} has updated the long-distance tour \"{tour_name}\""
 msgstr "{owner} hat die Etappentour \"{tour_name}\" bearbeitet"
 
-#: ../notification/NotificationService.py:377
+#: ../notification/NotificationService.py:387
 #, python-brace-format
 msgid "{owner} has revoked your access to the long-distance tour \"{tour_name}\""
 msgstr ""
 "{owner} hat deinen Zugriff auf die Etappentour \"{tour_name}\" zurückgezogen"
 
-#: ../notification/NotificationService.py:383
+#: ../notification/NotificationService.py:393
 #, python-brace-format
 msgid "{owner} has deleted the long-distance tour \"{tour_name}\""
 msgstr "{owner} hat die Etappentour \"{tour_name}\" gelöscht"
 
-#: ../notification/NotificationService.py:475
+#: ../notification/NotificationService.py:485
 #, python-brace-format
 msgid "Don't forget to check your annual statistics for {year}."
 msgstr "Vergiss nicht dir deine Jahresstatistik für {year} anzusehen."
@@ -526,15 +538,15 @@ msgstr "Changelog"
 msgid "Icons"
 msgstr "Icons"
 
-#: ../templates/login.jinja2:19 ../templates/settings/settings.jinja2:326
-#: ../templates/user/userForm.jinja2:51 ../user/SettingsBlueprint.py:497
-#: ../user/SettingsBlueprint.py:543
+#: ../templates/login.jinja2:19 ../templates/settings/settings.jinja2:375
+#: ../templates/user/userForm.jinja2:51 ../user/SettingsBlueprint.py:523
+#: ../user/SettingsBlueprint.py:569
 msgid "Username"
 msgstr "Benutzer"
 
 #: ../templates/login.jinja2:23 ../templates/settings/settings.jinja2:15
-#: ../templates/settings/settings.jinja2:334 ../templates/user/userForm.jinja2:60
-#: ../user/SettingsBlueprint.py:498 ../user/SettingsBlueprint.py:544
+#: ../templates/settings/settings.jinja2:383 ../templates/user/userForm.jinja2:60
+#: ../user/SettingsBlueprint.py:524 ../user/SettingsBlueprint.py:570
 msgid "Password"
 msgstr "Passwort"
 
@@ -640,7 +652,7 @@ msgstr "Wartung"
 #: ../templates/macros.jinja2:185 ../templates/maintenance/maintenance.jinja2:91
 #: ../templates/maintenance/maintenances.jinja2:102
 #: ../templates/search/searchMacros.jinja2:85
-#: ../templates/workout/workoutMacros.jinja2:570
+#: ../templates/workout/workoutMacros.jinja2:571
 msgid "Equipment"
 msgstr "Ausrüstung"
 
@@ -675,10 +687,10 @@ msgstr "Login"
 
 #: ../templates/macros.jinja2:280
 #: ../templates/maintenance/maintenanceForm.jinja2:153
-#: ../templates/settings/settings.jinja2:390
-#: ../templates/settings/settings.jinja2:425
-#: ../templates/settings/settings.jinja2:437
-#: ../templates/workout/workoutMacros.jinja2:553
+#: ../templates/settings/settings.jinja2:439
+#: ../templates/settings/settings.jinja2:474
+#: ../templates/settings/settings.jinja2:486
+#: ../templates/workout/workoutMacros.jinja2:554
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -686,10 +698,10 @@ msgstr "Einstellungen"
 msgid "Logout"
 msgstr "Logout"
 
-#: ../templates/macros.jinja2:346 ../templates/settings/settings.jinja2:351
+#: ../templates/macros.jinja2:346 ../templates/settings/settings.jinja2:400
 #: ../templates/workout/workoutChooser.jinja2:86
-#: ../templates/workout/workoutMacros.jinja2:987
-#: ../templates/workout/workoutMacros.jinja2:1009
+#: ../templates/workout/workoutMacros.jinja2:988
+#: ../templates/workout/workoutMacros.jinja2:1010
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -746,8 +758,8 @@ msgstr "Neue Auszeit"
 #: ../templates/monthGoal/monthGoalDurationForm.jinja2:27
 #: ../templates/plannedTour/plannedTourForm.jinja2:26
 #: ../templates/plannedTour/plannedTourForm.jinja2:31
-#: ../templates/settings/settings.jinja2:158
-#: ../templates/settings/settings.jinja2:203 ../templates/user/userForm.jinja2:23
+#: ../templates/settings/settings.jinja2:207
+#: ../templates/settings/settings.jinja2:252 ../templates/user/userForm.jinja2:23
 #: ../templates/user/userForm.jinja2:27
 #: ../templates/workout/workoutBikingForm.jinja2:28
 #: ../templates/workout/workoutBikingForm.jinja2:32
@@ -755,8 +767,8 @@ msgstr "Neue Auszeit"
 #: ../templates/workout/workoutFitnessForm.jinja2:33
 #: ../templates/workout/workoutHikingForm.jinja2:28
 #: ../templates/workout/workoutHikingForm.jinja2:32
-#: ../templates/workout/workoutMacros.jinja2:517
-#: ../templates/workout/workoutMacros.jinja2:858
+#: ../templates/workout/workoutMacros.jinja2:518
+#: ../templates/workout/workoutMacros.jinja2:859
 #: ../templates/workout/workoutRunningForm.jinja2:28
 #: ../templates/workout/workoutRunningForm.jinja2:32
 msgid "Delete"
@@ -786,12 +798,12 @@ msgstr "Willst du diese Auszeit wirklich löschen?"
 #: ../templates/monthGoal/monthGoalDistanceForm.jinja2:26
 #: ../templates/monthGoal/monthGoalDurationForm.jinja2:27
 #: ../templates/plannedTour/plannedTourForm.jinja2:31
-#: ../templates/settings/settings.jinja2:158
-#: ../templates/settings/settings.jinja2:203 ../templates/user/userForm.jinja2:27
+#: ../templates/settings/settings.jinja2:207
+#: ../templates/settings/settings.jinja2:252 ../templates/user/userForm.jinja2:27
 #: ../templates/workout/workoutBikingForm.jinja2:32
 #: ../templates/workout/workoutFitnessForm.jinja2:33
 #: ../templates/workout/workoutHikingForm.jinja2:32
-#: ../templates/workout/workoutMacros.jinja2:517
+#: ../templates/workout/workoutMacros.jinja2:518
 #: ../templates/workout/workoutRunningForm.jinja2:32
 msgid "Deleting..."
 msgstr "Lösche..."
@@ -809,7 +821,7 @@ msgstr "Lösche..."
 #: ../templates/monthGoal/monthGoalDurationMultipleForm.jinja2:28
 #: ../templates/plannedTour/plannedTourForm.jinja2:48
 #: ../templates/settings/customFieldsForm.jinja2:62
-#: ../templates/settings/settings.jinja2:135
+#: ../templates/settings/settings.jinja2:184
 msgid "Type"
 msgstr "Typ"
 
@@ -843,8 +855,8 @@ msgstr "Tage"
 
 #: ../templates/absence/absences.jinja2:42
 #: ../templates/bodyWeight/bodyWeight.jinja2:132
-#: ../templates/settings/settings.jinja2:137
-#: ../templates/settings/settings.jinja2:185
+#: ../templates/settings/settings.jinja2:186
+#: ../templates/settings/settings.jinja2:234
 msgid "Action"
 msgstr "Aktion"
 
@@ -856,7 +868,7 @@ msgstr "Mehr anzeigen"
 #: ../templates/achievement/annualAchievements.jinja2:62
 #: ../templates/plannedTour/plannedToursMacros.jinja2:87
 #: ../templates/workout/workoutMacros.jinja2:193
-#: ../templates/workout/workoutMacros.jinja2:728
+#: ../templates/workout/workoutMacros.jinja2:729
 msgid "Close"
 msgstr "Schließen"
 
@@ -913,7 +925,7 @@ msgstr "Es wurden noch keine Körpergewichte eingetragen"
 #: ../templates/map/mapLongDistanceTour.jinja2:115
 #: ../templates/map/mapSingleWorkout.jinja2:43
 #: ../templates/map/mapSingleWorkout.jinja2:117
-#: ../templates/workout/workoutMacros.jinja2:380
+#: ../templates/workout/workoutMacros.jinja2:381
 msgid "Date"
 msgstr "Datum"
 
@@ -1133,7 +1145,7 @@ msgstr "Aktiv"
 
 #: ../templates/equipment/equipment.jinja2:131
 #: ../templates/equipment/equipmentMacros.jinja2:187
-#: ../templates/workout/workoutMacros.jinja2:763
+#: ../templates/workout/workoutMacros.jinja2:764
 msgid "Disabled"
 msgstr "Deaktiviert"
 
@@ -1161,9 +1173,9 @@ msgstr ""
 #: ../templates/plannedTour/plannedToursMacros.jinja2:150
 #: ../templates/settings/customFieldsForm.jinja2:53
 #: ../templates/settings/participantsForm.jinja2:51
-#: ../templates/settings/settings.jinja2:134
-#: ../templates/settings/settings.jinja2:184
-#: ../templates/workout/workoutMacros.jinja2:360
+#: ../templates/settings/settings.jinja2:183
+#: ../templates/settings/settings.jinja2:233
+#: ../templates/workout/workoutMacros.jinja2:361
 msgid "Name"
 msgstr "Name"
 
@@ -1201,7 +1213,7 @@ msgstr "Zurücksetzen"
 #: ../templates/maintenance/maintenances.jinja2:127
 #: ../templates/map/mapMacros.jinja2:264
 #: ../templates/plannedTour/plannedToursMacros.jinja2:262
-#: ../templates/workout/workoutMacros.jinja2:729
+#: ../templates/workout/workoutMacros.jinja2:730
 msgid "Apply"
 msgstr "Übernehmen"
 
@@ -1250,7 +1262,7 @@ msgstr "Zurück zur Ausrüstung"
 
 #: ../templates/equipment/equipmentPresets.jinja2:49
 #: ../templates/search/searchMacros.jinja2:106
-#: ../templates/workout/workoutMacros.jinja2:583
+#: ../templates/workout/workoutMacros.jinja2:584
 msgid "selected"
 msgstr "ausgewählt"
 
@@ -1361,7 +1373,7 @@ msgstr "Alle anzeigen (+%(remaining)d)"
 
 #: ../templates/maintenance/maintenance.jinja2:65
 #: ../templates/maintenance/maintenances.jinja2:76
-#: ../templates/workout/workoutMacros.jinja2:929
+#: ../templates/workout/workoutMacros.jinja2:930
 msgid "days"
 msgstr "Tage"
 
@@ -1462,19 +1474,19 @@ msgstr "Workout öffnen"
 #: ../templates/map/mapPlannedTour.jinja2:41
 #: ../templates/map/mapPlannedTour.jinja2:116
 #: ../templates/map/mapSingleWorkout.jinja2:46
-#: ../templates/map/mapSingleWorkout.jinja2:121 ../user/UserEntity.py:82
+#: ../templates/map/mapSingleWorkout.jinja2:121 ../user/UserEntity.py:95
 msgid "Distance"
 msgstr "Strecke"
 
 #: ../templates/map/mapLongDistanceTour.jinja2:119
 #: ../templates/map/mapSingleWorkout.jinja2:49
 #: ../templates/map/mapSingleWorkout.jinja2:125
-#: ../templates/workout/workoutMacros.jinja2:412 ../user/UserEntity.py:84
+#: ../templates/workout/workoutMacros.jinja2:413 ../user/UserEntity.py:97
 msgid "Duration"
 msgstr "Dauer"
 
 #: ../templates/map/mapLongDistanceTour.jinja2:123
-#: ../templates/map/mapSingleWorkout.jinja2:153 ../user/UserEntity.py:90
+#: ../templates/map/mapSingleWorkout.jinja2:153 ../user/UserEntity.py:103
 msgid "Elevation Sum"
 msgstr "Summe Höhen&shy;meter"
 
@@ -1964,7 +1976,7 @@ msgstr "Minimale Dauer"
 #: ../templates/monthGoal/monthGoalDurationForm.jinja2:110
 #: ../templates/monthGoal/monthGoalDurationMultipleForm.jinja2:102
 #: ../templates/monthGoal/monthGoalDurationMultipleForm.jinja2:120
-#: ../templates/workout/workoutMacros.jinja2:425
+#: ../templates/workout/workoutMacros.jinja2:426
 msgid "Minutes"
 msgstr "Minuten"
 
@@ -1980,6 +1992,7 @@ msgstr "Mehrere neue Zeitziele"
 
 #: ../templates/monthGoal/monthGoals.jinja2:19
 #: ../templates/serverStatistics/serverStatistics.jinja2:96
+#: ../templates/settings/settings.jinja2:113
 msgid "Month Goals"
 msgstr "Monatsziele"
 
@@ -1993,7 +2006,7 @@ msgstr "Öffnen"
 
 #: ../templates/notification/notifications.jinja2:78
 #: ../templates/notification/notifications.jinja2:89
-#: ../templates/settings/settings.jinja2:363
+#: ../templates/settings/settings.jinja2:412
 msgid "Notifications"
 msgstr "Benachrichtigungen"
 
@@ -2074,7 +2087,7 @@ msgstr "nicht abgeschlossen"
 
 #: ../templates/plannedTour/plannedToursMacros.jinja2:166
 #: ../templates/search/searchMacros.jinja2:119
-#: ../templates/workout/workoutMacros.jinja2:401
+#: ../templates/workout/workoutMacros.jinja2:402
 msgid "Distance (in km)"
 msgstr "Strecke (in km)"
 
@@ -2128,8 +2141,8 @@ msgid "All months"
 msgstr "Alle Monate"
 
 #: ../templates/search/searchMacros.jinja2:45
-#: ../templates/settings/settings.jinja2:175
-#: ../templates/workout/workoutMacros.jinja2:536
+#: ../templates/settings/settings.jinja2:224
+#: ../templates/workout/workoutMacros.jinja2:537
 msgid "Participants"
 msgstr "Teilnehmer"
 
@@ -2146,7 +2159,7 @@ msgid "Any equipment"
 msgstr "Beliebige Ausrüstung"
 
 #: ../templates/search/searchMacros.jinja2:110
-#: ../templates/workout/workoutMacros.jinja2:587
+#: ../templates/workout/workoutMacros.jinja2:588
 msgid "Select equipment"
 msgstr "Ausrüstung auswählen"
 
@@ -2263,7 +2276,7 @@ msgstr ""
 "Link wird nach dem Speichern angezeigt)"
 
 #: ../templates/settings/settings.jinja2:84
-#: ../templates/workout/workoutMacros.jinja2:849
+#: ../templates/workout/workoutMacros.jinja2:850
 msgid "Copied"
 msgstr "Kopiert"
 
@@ -2276,19 +2289,38 @@ msgstr ""
 "Karten hinzuzufügen, z.B. https://bikerouter.de/, um die nächste Tile Hunting "
 "Route zu planen."
 
-#: ../templates/settings/settings.jinja2:113
+#: ../templates/settings/settings.jinja2:123
+#, python-format
+msgid ""
+"Month goals can be reduced automatically in proportion to the number of absence "
+"days in the month.<br>Example: 6 absence days in a month with 30 days will "
+"reduce the goal by 20 %%."
+msgstr ""
+"Monatsziele können automatisch im Verhältnis zur Anzahl der Auszeittage im "
+"Monat reduziert werden.<br>Beispiel: 6 Auszeittage in einem Monat mit 30 Tagen "
+"reduzieren das Ziel um 20 %%."
+
+#: ../templates/settings/settings.jinja2:135
+msgid "Automatically reduce month goals for sickness"
+msgstr "Monatsziele bei Krankheit automatisch reduzieren"
+
+#: ../templates/settings/settings.jinja2:148
+msgid "Automatically reduce month goals for vacation"
+msgstr "Monatsziele bei Urlaub automatisch reduzieren"
+
+#: ../templates/settings/settings.jinja2:162
 msgid "Custom Workout Fields"
 msgstr "Benutzerdefinierte Felder"
 
-#: ../templates/settings/settings.jinja2:136
+#: ../templates/settings/settings.jinja2:185
 msgid "Is Required"
 msgstr "Ist Pflichtfeld"
 
-#: ../templates/settings/settings.jinja2:157
+#: ../templates/settings/settings.jinja2:206
 msgid "Delete Custom Field?"
 msgstr "Benutzerdefiniertes Feld löschen?"
 
-#: ../templates/settings/settings.jinja2:157
+#: ../templates/settings/settings.jinja2:206
 #, python-format
 msgid ""
 "Do you really want to delete the custom field \"%(name)s\"?<br><br>The custom "
@@ -2299,65 +2331,65 @@ msgstr ""
 "benutzerdefinierte Feld wird auch aus allen Wartungen, die dieses Feld als "
 "Filter verwenden, entfernt."
 
-#: ../templates/settings/settings.jinja2:202
+#: ../templates/settings/settings.jinja2:251
 msgid "Delete Participant?"
 msgstr "Teilnehmer löschen?"
 
-#: ../templates/settings/settings.jinja2:202
+#: ../templates/settings/settings.jinja2:251
 #, python-format
 msgid "Do you really want to delete the participant \"%(name)s\"?"
 msgstr "Willst du den Teilnehmer \"%(name)s\" wirklich löschen?"
 
-#: ../templates/settings/settings.jinja2:217
+#: ../templates/settings/settings.jinja2:266
 msgid "Body Height"
 msgstr "Körpergröße"
 
-#: ../templates/settings/settings.jinja2:225
+#: ../templates/settings/settings.jinja2:274
 msgid "Height in cm"
 msgstr "Größe in cm"
 
-#: ../templates/settings/settings.jinja2:242
+#: ../templates/settings/settings.jinja2:291
 msgid "Select Information to show for each distance-based workout"
 msgstr ""
 "Informationen auswählen, die für jedes distanzbasierte Workout angezeigt werden"
 
-#: ../templates/settings/settings.jinja2:269
+#: ../templates/settings/settings.jinja2:318
 msgid "Notification Provider Settings"
 msgstr "Einstellungen für Benachrichtigungsanbieter"
 
-#: ../templates/settings/settings.jinja2:281
+#: ../templates/settings/settings.jinja2:330
 msgid "More information about ntfy and how to setup your own ntfy server:"
 msgstr ""
 "Weitere Informationen über ntfy und wie ein eigener ntfy-Server eingerichtet "
 "wird:"
 
-#: ../templates/settings/settings.jinja2:294
+#: ../templates/settings/settings.jinja2:343
 msgid "Activate notifications via ntfy"
 msgstr "Benachrichtigungen über ntfy aktivieren"
 
-#: ../templates/settings/settings.jinja2:310 ../user/SettingsBlueprint.py:495
-#: ../user/SettingsBlueprint.py:541
+#: ../templates/settings/settings.jinja2:359 ../user/SettingsBlueprint.py:521
+#: ../user/SettingsBlueprint.py:567
 msgid "Ntfy Server URL"
 msgstr "Ntfy Server URL"
 
-#: ../templates/settings/settings.jinja2:318 ../user/SettingsBlueprint.py:496
-#: ../user/SettingsBlueprint.py:542
+#: ../templates/settings/settings.jinja2:367 ../user/SettingsBlueprint.py:522
+#: ../user/SettingsBlueprint.py:568
 msgid "Ntfy Topic Name"
 msgstr "Ntfy Topicname"
 
-#: ../templates/settings/settings.jinja2:343
+#: ../templates/settings/settings.jinja2:392
 msgid "Test"
 msgstr "Testen"
 
-#: ../templates/settings/settings.jinja2:371
+#: ../templates/settings/settings.jinja2:420
 msgid "Notification type"
 msgstr "Benachrichtigungstyp"
 
-#: ../templates/settings/settings.jinja2:382
+#: ../templates/settings/settings.jinja2:431
 msgid "enabled"
 msgstr "aktiviert"
 
-#: ../templates/settings/settings.jinja2:384
+#: ../templates/settings/settings.jinja2:433
 msgid "disabled"
 msgstr "deaktiviert"
 
@@ -2470,112 +2502,112 @@ msgstr "Gemischt"
 msgid "Loading heart rate data..."
 msgstr "Lade Herzfrequenzdaten..."
 
-#: ../templates/workout/workoutMacros.jinja2:388
+#: ../templates/workout/workoutMacros.jinja2:389
 msgid "Start Time"
 msgstr "Startuhrzeit"
 
-#: ../templates/workout/workoutMacros.jinja2:431
+#: ../templates/workout/workoutMacros.jinja2:432
 msgid "Seconds"
 msgstr "Sekunden"
 
-#: ../templates/workout/workoutMacros.jinja2:438 ../user/UserEntity.py:88
+#: ../templates/workout/workoutMacros.jinja2:439 ../user/UserEntity.py:101
 msgid "Average Heart Rate"
 msgstr "Durchschnittliche Herzfrequenz"
 
-#: ../templates/workout/workoutMacros.jinja2:451
+#: ../templates/workout/workoutMacros.jinja2:452
 msgid "Elevation Sum (in m)"
 msgstr "Summe Höhenmeter (in m)"
 
-#: ../templates/workout/workoutMacros.jinja2:464
+#: ../templates/workout/workoutMacros.jinja2:465
 msgid "A FIT file is linked to this workout"
 msgstr "Eine FIT-Datei ist mit diesem Workout verknüpft"
 
-#: ../templates/workout/workoutMacros.jinja2:467
+#: ../templates/workout/workoutMacros.jinja2:468
 msgid "No GPX or FIT file is linked to this workout"
 msgstr "Mit diesem Workout ist keine GPX- oder FIT-Datei verknüpft"
 
-#: ../templates/workout/workoutMacros.jinja2:467
+#: ../templates/workout/workoutMacros.jinja2:468
 msgid "A GPX or FIT file is linked to this workout"
 msgstr "Eine GPX- oder FIT-Datei ist mit diesem Workout verknüpft"
 
-#: ../templates/workout/workoutMacros.jinja2:478
+#: ../templates/workout/workoutMacros.jinja2:479
 msgid "GPX/FIT Track"
 msgstr "GPX/FIT Track"
 
-#: ../templates/workout/workoutMacros.jinja2:516
+#: ../templates/workout/workoutMacros.jinja2:517
 msgid "Delete GPX and FIT Track?"
 msgstr "GPX und FIT Track löschen?"
 
-#: ../templates/workout/workoutMacros.jinja2:516
+#: ../templates/workout/workoutMacros.jinja2:517
 msgid "Do you really want to delete this associated GPX and FIT file?"
 msgstr "Willst du die verknüpfte GPX- und FIT-Datei wirklich löschen?"
 
-#: ../templates/workout/workoutMacros.jinja2:551
+#: ../templates/workout/workoutMacros.jinja2:552
 msgid "Add participants in the "
 msgstr "Hinzufügen von Teilnehmern in den "
 
-#: ../templates/workout/workoutMacros.jinja2:639
-#: ../templates/workout/workoutMacros.jinja2:659
+#: ../templates/workout/workoutMacros.jinja2:640
+#: ../templates/workout/workoutMacros.jinja2:660
 msgid "No equipment available"
 msgstr "Keine Ausrüstung verfügbar"
 
-#: ../templates/workout/workoutMacros.jinja2:675
+#: ../templates/workout/workoutMacros.jinja2:676
 msgid "Presets"
 msgstr "Vorlagen"
 
-#: ../templates/workout/workoutMacros.jinja2:677
+#: ../templates/workout/workoutMacros.jinja2:678
 msgid "no presets available"
 msgstr "keine Vorlagen verfügbar"
 
-#: ../templates/workout/workoutMacros.jinja2:708
+#: ../templates/workout/workoutMacros.jinja2:709
 msgid "Choose Equipment"
 msgstr "Ausrüstung auswählen"
 
-#: ../templates/workout/workoutMacros.jinja2:724
+#: ../templates/workout/workoutMacros.jinja2:725
 msgid "Select all"
 msgstr "Alle auswählen"
 
-#: ../templates/workout/workoutMacros.jinja2:725
+#: ../templates/workout/workoutMacros.jinja2:726
 msgid "De-select all"
 msgstr "Keine auswählen"
 
-#: ../templates/workout/workoutMacros.jinja2:835
+#: ../templates/workout/workoutMacros.jinja2:836
 msgid "Share via link"
 msgstr "Als Link teilen"
 
-#: ../templates/workout/workoutMacros.jinja2:857
+#: ../templates/workout/workoutMacros.jinja2:858
 msgid "Delete shared link?"
 msgstr "Geteilten Link löschen?"
 
-#: ../templates/workout/workoutMacros.jinja2:857
+#: ../templates/workout/workoutMacros.jinja2:858
 msgid "Do you really want to delete this shared link?"
 msgstr "Willst du diesen geteilten Link wirklich löschen?"
 
-#: ../templates/workout/workoutMacros.jinja2:864
+#: ../templates/workout/workoutMacros.jinja2:865
 msgid "Create link"
 msgstr "Link erzeugen"
 
-#: ../templates/workout/workoutMacros.jinja2:875
+#: ../templates/workout/workoutMacros.jinja2:876
 msgid "Based on Planned Tour"
 msgstr "Basiert auf geplanter Tour"
 
-#: ../templates/workout/workoutMacros.jinja2:880
+#: ../templates/workout/workoutMacros.jinja2:881
 msgid "Not based on a Planned Tour"
 msgstr "Basiert auf keiner geplanten Tour"
 
-#: ../templates/workout/workoutMacros.jinja2:882
+#: ../templates/workout/workoutMacros.jinja2:883
 msgid "shared by "
 msgstr "geteilt von "
 
-#: ../templates/workout/workoutMacros.jinja2:929
+#: ../templates/workout/workoutMacros.jinja2:930
 msgid "day"
 msgstr "Tag"
 
-#: ../templates/workout/workoutMacros.jinja2:975
+#: ../templates/workout/workoutMacros.jinja2:976
 msgid "Choose year"
 msgstr "Jahr wählen"
 
-#: ../templates/workout/workoutMacros.jinja2:997
+#: ../templates/workout/workoutMacros.jinja2:998
 msgid "Choose month"
 msgstr "Monat wählen"
 
@@ -2609,31 +2641,31 @@ msgstr "Ganzzahl"
 msgid "Float"
 msgstr "Kommazahl"
 
-#: ../user/SettingsBlueprint.py:165 ../user/UserBlueprint.py:81
+#: ../user/SettingsBlueprint.py:170 ../user/UserBlueprint.py:81
 #: ../user/UserBlueprint.py:144
 #, python-brace-format
 msgid "Password must be at least {0} characters long"
 msgstr "Das Passwort muss mindestens {0} Zeichen lang sein"
 
-#: ../user/SettingsBlueprint.py:506 ../user/SettingsBlueprint.py:550
+#: ../user/SettingsBlueprint.py:532 ../user/SettingsBlueprint.py:576
 #, python-brace-format
 msgid "Ntfy Settings: {0} must not be empty"
 msgstr "Ntfy-Einstellungen: {0} darf nicht leer sein"
 
-#: ../user/SettingsBlueprint.py:558
+#: ../user/SettingsBlueprint.py:584
 msgid "SportTracker: Test notification"
 msgstr "SportTracker: Testbenachrichtigung"
 
-#: ../user/SettingsBlueprint.py:563
+#: ../user/SettingsBlueprint.py:589
 msgid "Test notification successfully sent"
 msgstr "Testbenachrichtigung erfolgreich gesendet"
 
-#: ../user/SettingsBlueprint.py:565
+#: ../user/SettingsBlueprint.py:591
 #, python-brace-format
 msgid "Error sending test notification {0}"
 msgstr "Fehler beim Senden der Testbenachrichtigung {0}"
 
-#: ../user/SettingsBlueprint.py:601
+#: ../user/SettingsBlueprint.py:627
 #, python-brace-format
 msgid ""
 "The specified field name \"{0}\" conflicts with a reserved field name and "
@@ -2642,12 +2674,12 @@ msgstr ""
 "Der angegebene Name \"{0}\" kollidiert mit einem reservierten Namen und kann "
 "daher nicht als Name für ein benutzerdefiniertes Feld verwendet werden."
 
-#: ../user/SettingsBlueprint.py:614
+#: ../user/SettingsBlueprint.py:640
 #, python-brace-format
 msgid "The specified field name \"{0}\" already exists."
 msgstr "Der angegebene Name \"{0}\" existiert bereits."
 
-#: ../user/SettingsBlueprint.py:623
+#: ../user/SettingsBlueprint.py:649
 #, python-brace-format
 msgid "The specified participant name \"{0}\" already exists."
 msgstr "Ein Teilnehmer mit dem Namen \"{0}\" existiert bereits."
