@@ -208,6 +208,7 @@ The overview page shows statistics (latest, average, min and max weight), a char
 ### Absences
 Record times in which you were not able to work out, e.g. because of sickness or vacation.
 Absences are shown in the calendar chart and on the workouts page, so a gap in your workouts can easily be explained later on.
+Optionally, your month goals can be reduced automatically in proportion to your absence days (can be enabled separately for sickness and vacation).
 
 ![](docs/screenshots/absences.jpg)
 
