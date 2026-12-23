@@ -610,11 +610,13 @@ components:
         distance_minimum:
           type: number
           format: float
-          example: 100.0
+          example: 100000.0
+          description: Distance in meters
         distance_perfect:
           type: number
           format: float
-          example: 200.0
+          example: 200000.0
+          description: Distance in meters
 
     MonthGoalDistanceModel:
       type: object
@@ -636,11 +638,13 @@ components:
         distance_minimum:
           type: number
           format: float
-          example: 100.0
+          example: 100000.0
+          description: Distance in meters
         distance_perfect:
           type: number
           format: float
-          example: 200.0
+          example: 200000.0
+          description: Distance in meters
         distance_minimum_reduced:
           type: number
           format: float
@@ -741,10 +745,12 @@ components:
           example: 1
         duration_minimum:
           type: integer
-          example: 60
+          example: 3600
+          description: Duration in seconds
         duration_perfect:
           type: integer
-          example: 180
+          example: 10800
+          description: Duration in seconds
 
     MonthGoalDurationModel:
       type: object
@@ -763,19 +769,21 @@ components:
         month:
           type: integer
           example: 1
-        count_minimum:
+        duration_minimum:
           type: integer
-          example: 3
-        count_perfect:
+          example: 3600
+          description: Duration in seconds
+        duration_perfect:
           type: integer
-          example: 5
+          example: 10800
+          description: Duration in seconds
         duration_minimum_reduced:
           type: integer
-          example: 0
+          example: 3000
           description: Minimum goal reduced by absences. Equal to duration_minimum if the goal is not reduced.
         duration_perfect_reduced:
           type: integer
-          example: 120
+          example: 9000
           description: Perfect goal reduced by absences. Equal to duration_perfect if the goal is not reduced.
         absence_days:
           type: integer
