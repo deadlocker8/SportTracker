@@ -6,6 +6,7 @@ from flask_login import UserMixin, current_user
 from sqlalchemy import Boolean, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
+from sporttracker.absence.AbsenceType import AbsenceType
 from sporttracker.db import db
 from sporttracker.equipment.EquipmentFilterStateEntity import EquipmentFilterState
 from sporttracker.maintenance.MaintenanceFilterStateEntity import MaintenanceFilterState
@@ -72,6 +73,14 @@ class User(UserMixin, db.Model):  # type: ignore[name-defined]
 
     def get_ntfy_settings(self) -> NtfySettings | None:
         return NtfySettings.query.filter(NtfySettings.user_id == self.id).first()
+
+    def get_absence_types_for_month_goal_reduction(self) -> list[AbsenceType]:
+        absenceTypes = []
+        if self.isMonthGoalAdaptedToSickness:
+            absenceTypes.append(AbsenceType.SICKNESS)
+        if self.isMonthGoalAdaptedToVacation:
+            absenceTypes.append(AbsenceType.VACATION)
+        return absenceTypes
 
 
 class DistanceWorkoutInfoItemType(enum.Enum):

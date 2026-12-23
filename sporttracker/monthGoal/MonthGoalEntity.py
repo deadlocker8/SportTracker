@@ -1,16 +1,48 @@
+import calendar
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from datetime import date
 from typing import ClassVar
 
 from flask_babel import format_datetime
+from flask_login import current_user
 from sqlalchemy import Integer
 from sqlalchemy.orm import Mapped, mapped_column
 
+from sporttracker.absence.AbsenceMonthEntry import get_number_of_absence_days_by_year_and_month
 from sporttracker.db import db
 from sporttracker.helpers.Helpers import format_duration
 from sporttracker.workout.WorkoutEntity import get_workouts_by_year_and_month_by_type
 from sporttracker.workout.WorkoutType import WorkoutType
+
+
+@dataclass(frozen=True)
+class MonthGoalAbsenceReduction:
+    absence_days: int
+    days_in_month: int
+
+    def is_active(self) -> bool:
+        return self.absence_days > 0
+
+    def reduce(self, value: int, unit: int = 1) -> int:
+        """
+        Reduces the given value proportionally to the number of absence days in the month.
+        The result is rounded down to a multiple of unit (e.g. 1000 for full kilometers if value is in meters).
+        If no reduction is active the value is returned unchanged.
+        """
+        if not self.is_active():
+            return value
+
+        remainingDays = self.days_in_month - self.absence_days
+        return value * remainingDays // (self.days_in_month * unit) * unit
+
+
+def calculate_percentage(actual: float, goal: float) -> float:
+    # a goal that was reduced to zero due to absences counts as reached
+    if goal <= 0:
+        return 100.0
+
+    return actual / goal * 100
 
 
 @dataclass
@@ -20,6 +52,10 @@ class MonthGoalSummary(ABC):
     name: str
     percentage: float
     color: str
+    absence_days: int
+
+    def is_reduced_by_absences(self) -> bool:
+        return self.absence_days > 0
 
     @abstractmethod
     def get_actual_value_formatted(self) -> str:
@@ -35,6 +71,8 @@ class MonthGoalDistanceSummary(MonthGoalSummary):
     goal_distance_minimum: float
     goal_distance_perfect: float
     actual_distance: float
+    original_goal_distance_minimum: float
+    original_goal_distance_perfect: float
 
     def get_actual_value_formatted(self) -> str:
         value = str(int(self.actual_distance))
@@ -56,6 +94,8 @@ class MonthGoalCountSummary(MonthGoalSummary):
     goal_count_minimum: float
     goal_count_perfect: float
     actual_count: float
+    original_goal_count_minimum: float
+    original_goal_count_perfect: float
 
     def get_actual_value_formatted(self) -> str:
         return f'{self.actual_count} / {self.goal_count_perfect}'
@@ -70,6 +110,8 @@ class MonthGoalDurationSummary(MonthGoalSummary):
     goal_duration_minimum: float
     goal_duration_perfect: float
     actual_duration: float
+    original_goal_duration_minimum: float
+    original_goal_duration_perfect: float
 
     def get_actual_value_formatted(self) -> str:
         return f'{format_duration(int(self.actual_duration))} h'
@@ -87,6 +129,13 @@ class MonthGoal(db.Model):  # type: ignore[name-defined]
     def get_summary(self) -> MonthGoalSummary:
         pass
 
+    def get_absence_reduction(self) -> MonthGoalAbsenceReduction:
+        __, daysInMonth = calendar.monthrange(self.year, self.month)
+        absenceDays = get_number_of_absence_days_by_year_and_month(
+            self.year, self.month, current_user.get_absence_types_for_month_goal_reduction()
+        )
+        return MonthGoalAbsenceReduction(absence_days=absenceDays, days_in_month=daysInMonth)
+
 
 class MonthGoalDistance(MonthGoal):
     distance_minimum: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -99,24 +148,32 @@ class MonthGoalDistance(MonthGoal):
         if workouts:
             actualDistance = sum([t.distance for t in workouts])
 
-        color = self.__determine_color(actualDistance)
+        reduction = self.get_absence_reduction()
+        distanceMinimum = reduction.reduce(self.distance_minimum, unit=1000)
+        distancePerfect = reduction.reduce(self.distance_perfect, unit=1000)
+
+        color = self.__determine_color(actualDistance, distanceMinimum, distancePerfect)
         name = format_datetime(date(year=self.year, month=self.month, day=1), format='MMMM yyyy')
-        percentage = actualDistance / self.distance_perfect * 100
+        percentage = calculate_percentage(actualDistance, distancePerfect)
         return MonthGoalDistanceSummary(
             id=self.id,
             type=self.type,
             name=name,
-            goal_distance_minimum=self.distance_minimum / 1000,
-            goal_distance_perfect=self.distance_perfect / 1000,
+            goal_distance_minimum=distanceMinimum / 1000,
+            goal_distance_perfect=distancePerfect / 1000,
             actual_distance=actualDistance / 1000,
+            original_goal_distance_minimum=self.distance_minimum / 1000,
+            original_goal_distance_perfect=self.distance_perfect / 1000,
             percentage=percentage,
             color=color,
+            absence_days=reduction.absence_days,
         )
 
-    def __determine_color(self, actualDistance: float) -> str:
-        if actualDistance >= self.distance_perfect:
+    @staticmethod
+    def __determine_color(actualDistance: float, distanceMinimum: int, distancePerfect: int) -> str:
+        if actualDistance >= distancePerfect:
             return 'bg-success'
-        elif actualDistance >= self.distance_minimum:
+        elif actualDistance >= distanceMinimum:
             return 'bg-warning'
 
         return 'bg-danger'
@@ -145,24 +202,32 @@ class MonthGoalCount(MonthGoal):
         if workouts:
             actualCount = len(workouts)
 
-        color = self.__determine_color(actualCount)
+        reduction = self.get_absence_reduction()
+        countMinimum = reduction.reduce(self.count_minimum)
+        countPerfect = reduction.reduce(self.count_perfect)
+
+        color = self.__determine_color(actualCount, countMinimum, countPerfect)
         name = format_datetime(date(year=self.year, month=self.month, day=1), format='MMMM yyyy')
-        percentage = actualCount / self.count_perfect * 100
+        percentage = calculate_percentage(actualCount, countPerfect)
         return MonthGoalCountSummary(
             id=self.id,
             type=self.type,
             name=name,
-            goal_count_minimum=self.count_minimum,
-            goal_count_perfect=self.count_perfect,
+            goal_count_minimum=countMinimum,
+            goal_count_perfect=countPerfect,
             actual_count=actualCount,
+            original_goal_count_minimum=self.count_minimum,
+            original_goal_count_perfect=self.count_perfect,
             percentage=percentage,
             color=color,
+            absence_days=reduction.absence_days,
         )
 
-    def __determine_color(self, actualCount: float) -> str:
-        if actualCount >= self.count_perfect:
+    @staticmethod
+    def __determine_color(actualCount: float, countMinimum: int, countPerfect: int) -> str:
+        if actualCount >= countPerfect:
             return 'bg-success'
-        elif actualCount >= self.count_minimum:
+        elif actualCount >= countMinimum:
             return 'bg-warning'
 
         return 'bg-danger'
@@ -194,24 +259,32 @@ class MonthGoalDuration(MonthGoal):
         if workouts:
             actualDuration = sum([t.duration for t in workouts])
 
-        color = self.__determine_color(actualDuration)
+        reduction = self.get_absence_reduction()
+        durationMinimum = reduction.reduce(self.duration_minimum, unit=60)
+        durationPerfect = reduction.reduce(self.duration_perfect, unit=60)
+
+        color = self.__determine_color(actualDuration, durationMinimum, durationPerfect)
         name = format_datetime(date(year=self.year, month=self.month, day=1), format='MMMM yyyy')
-        percentage = actualDuration / self.duration_perfect * 100
+        percentage = calculate_percentage(actualDuration, durationPerfect)
         return MonthGoalDurationSummary(
             id=self.id,
             type=self.type,
             name=name,
-            goal_duration_minimum=self.duration_minimum,
-            goal_duration_perfect=self.duration_perfect,
+            goal_duration_minimum=durationMinimum,
+            goal_duration_perfect=durationPerfect,
             actual_duration=actualDuration,
+            original_goal_duration_minimum=self.duration_minimum,
+            original_goal_duration_perfect=self.duration_perfect,
             percentage=percentage,
             color=color,
+            absence_days=reduction.absence_days,
         )
 
-    def __determine_color(self, actualDuration: int) -> str:
-        if actualDuration >= self.duration_perfect:
+    @staticmethod
+    def __determine_color(actualDuration: int, durationMinimum: int, durationPerfect: int) -> str:
+        if actualDuration >= durationPerfect:
             return 'bg-success'
-        elif actualDuration >= self.duration_minimum:
+        elif actualDuration >= durationMinimum:
             return 'bg-warning'
 
         return 'bg-danger'

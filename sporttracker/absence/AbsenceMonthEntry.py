@@ -1,8 +1,9 @@
 import calendar
 from dataclasses import dataclass
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta
 
 from sporttracker.absence.AbsenceEntity import Absence, get_absences_by_date_range
+from sporttracker.absence.AbsenceType import AbsenceType
 from sporttracker.helpers.DateTimeAccess import DateTimeAccess
 
 
@@ -35,3 +36,22 @@ def get_absence_entries_by_year_and_month(year: int, month: int) -> list[Absence
         )
         for absence in get_absences_by_date_range(firstDayOfMonth, lastDayOfMonth)
     ]
+
+
+def get_number_of_absence_days_by_year_and_month(year: int, month: int, absenceTypes: list[AbsenceType]) -> int:
+    """
+    Returns the number of distinct days in the given month that are covered by at least one absence of the given types.
+    Overlapping absences are counted only once per day.
+    """
+    if not absenceTypes:
+        return 0
+
+    absenceDays: set[date] = set()
+    for entry in get_absence_entries_by_year_and_month(year, month):
+        if entry.absence.type not in absenceTypes:
+            continue
+
+        for offset in range(entry.get_number_of_days_in_month()):
+            absenceDays.add(entry.start_date_in_month + timedelta(days=offset))
+
+    return len(absenceDays)
