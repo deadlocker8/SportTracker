@@ -204,6 +204,12 @@ class NotificationService(Observable):
         )
 
         for goal in newCompletedGoals:
+            messageDetails = None
+            if goal.is_reduced_by_absences():
+                messageDetails = gettext('Note: {absenceReductionInfo}').format(
+                    absenceReductionInfo=goal.get_absence_reduction_info()
+                )
+
             if isinstance(goal, MonthGoalDistanceSummary):
                 self.__on_month_goal_reached(
                     user_id=user_id,
@@ -212,6 +218,7 @@ class NotificationService(Observable):
                     workout_type=goal.type,
                     goalName=gettext('distance month goal'),
                     goal_perfect=f'{Helpers.format_decimal(goal.goal_distance_perfect, decimals=1)} km',
+                    message_details=messageDetails,
                     item_id=goal.id,
                     notification_type=NotificationType.MONTH_GOAL_DISTANCE,
                 )
@@ -223,6 +230,7 @@ class NotificationService(Observable):
                     workout_type=goal.type,
                     goalName=gettext('count month goal'),
                     goal_perfect=f'{goal.goal_count_perfect}x',
+                    message_details=messageDetails,
                     item_id=goal.id,
                     notification_type=NotificationType.MONTH_GOAL_COUNT,
                 )
@@ -234,6 +242,7 @@ class NotificationService(Observable):
                     workout_type=goal.type,
                     goalName=gettext('duration month goal'),
                     goal_perfect=f'{Helpers.format_duration(int(goal.goal_duration_perfect))} h',
+                    message_details=messageDetails,
                     item_id=goal.id,
                     notification_type=NotificationType.MONTH_GOAL_DURATION,
                 )
@@ -248,6 +257,7 @@ class NotificationService(Observable):
         workout_type: WorkoutType,
         goalName: str,
         goal_perfect: str,
+        message_details: str | None,
         item_id: int,
         notification_type: NotificationType,
     ) -> None:
@@ -263,7 +273,7 @@ class NotificationService(Observable):
                 workoutType=workout_type.get_localized_name(),
                 date=format_datetime(goalDate, format='MMMM yyyy'),
             ),
-            message_details=None,
+            message_details=message_details,
             item_id=item_id,
         )
 

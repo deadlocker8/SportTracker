@@ -1,8 +1,10 @@
-from datetime import datetime
+from datetime import date, datetime
 
 import pytest
 from flask_login import FlaskLoginClient, login_user
 
+from sporttracker.absence.AbsenceEntity import Absence
+from sporttracker.absence.AbsenceType import AbsenceType
 from sporttracker.db import db
 from sporttracker.longDistanceTour.LongDistanceTourEntity import LongDistanceTour
 from sporttracker.maintenance.MaintenanceEntity import Maintenance
@@ -823,6 +825,59 @@ class TestNotificationService:
                 notifications[0].message == 'You completed your Biking distance month goal "200.0 km" for August 2025'
             )
             assert notifications[0].message_details is None
+
+    def test_on_check_month_goals_should_add_notification_with_details_for_reached_reduced_goal(self, app):
+        with app.test_request_context():
+            user_1 = self.__get_user_by_id(2)
+            user_1.isMonthGoalAdaptedToSickness = True
+            db.session.commit()
+            login_user(user_1, remember=False)
+
+            absence = Absence(
+                type=AbsenceType.SICKNESS,
+                start_date=date(2025, 8, 1),
+                end_date=date(2025, 8, 5),
+                user_id=user_1.id,
+            )
+            db.session.add(absence)
+            db.session.commit()
+
+            monthGoalDistance = MonthGoalDistance(
+                type=WorkoutType.BIKING,
+                year=2025,
+                month=8,
+                user_id=user_1.id,
+                distance_minimum=100 * 1000,
+                distance_perfect=200 * 1000,
+            )
+            db.session.add(monthGoalDistance)
+            db.session.commit()
+
+            workout = DistanceWorkout(
+                type=WorkoutType.BIKING,
+                name='Dummy Workout',
+                start_time=datetime(year=2025, month=8, day=15, hour=22, minute=1, second=0),
+                duration=3600,
+                distance=170 * 1000,
+                average_heart_rate=130,
+                elevation_sum=16,
+                user_id=user_1.id,  # type:ignore[union-attr]
+                custom_fields={},
+            )
+            db.session.add(workout)
+            db.session.commit()
+
+            notificationService = NotificationService()
+            notificationService.on_check_month_goals(user_1.id, workout, [])
+
+            notifications = notificationService.get_notifications_paginated(0).items
+            assert len(notifications) == 1
+            assert notifications[0].type == NotificationType.MONTH_GOAL_DISTANCE
+            # August has 31 days, 5 absence days --> 200 km * 26 / 31 = 167.74 km --> rounded down to 167 km
+            assert (
+                notifications[0].message == 'You completed your Biking distance month goal "167.0 km" for August 2025'
+            )
+            assert notifications[0].message_details == 'Note: Goal reduced from 200.0 km due to 5 absence days'
 
     def test_on_check_month_goals_should_add_notification_for_reached_count_goal(self, app):
         with app.test_request_context():
