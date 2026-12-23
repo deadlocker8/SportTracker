@@ -717,7 +717,7 @@ class DummyDataGenerator:
             user_id=user.id,
         )
 
-        shortVacationStart = firstDayCurrentMonth - relativedelta(months=1) + relativedelta(day=19)
+        shortVacationStart = firstDayCurrentMonth + relativedelta(day=19)
         shortVacation = Absence(
             type=AbsenceType.VACATION,
             start_date=shortVacationStart,
@@ -727,6 +727,9 @@ class DummyDataGenerator:
         )
 
         db.session.add_all([longVacation, sickness, shortVacation])
+
+        user.isMonthGoalAdaptedToVacation = True
+
         db.session.commit()
         return shortVacation
 
