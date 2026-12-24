@@ -21,6 +21,7 @@ from sporttracker.db import db
 from sporttracker.fit.FitToGpxConverter import FitToGpxConverter
 from sporttracker.gpx.GpxMetadataEntity import GpxMetadata
 from sporttracker.gpx.GpxPreviewImageService import GpxPreviewImageService
+from sporttracker.gpx.PauseDetector import PauseDetector, WorkoutPhases
 from sporttracker.plannedTour.PlannedTourEntity import PlannedTour
 from sporttracker.tileHunting.GpxPlannedTileEntity import GpxPlannedTile
 from sporttracker.tileHunting.GpxVisitedTileEntity import GpxVisitedTile
@@ -281,6 +282,9 @@ class GpxService:
         gpxParser = GpxParser(self.get_gpx_content(gpxFileName))  # type: ignore[union-attr]
         return list(gpxParser.get_visited_tiles(baseZoomLevel))
 
+    def get_workout_phases(self, gpxFileName: str) -> WorkoutPhases:
+        return GpxParser(self.get_gpx_content(gpxFileName)).get_workout_phases()
+
     def has_fit_file(self, gpxFileName: str | None) -> bool:
         if gpxFileName is None:
             return False
@@ -343,6 +347,13 @@ class GpxParser:
 
     def get_joined_track(self) -> GPXTrack:
         return self.__join_tracks(self._gpx)
+
+    def get_workout_phases(self) -> WorkoutPhases:
+        joinedTrack = self.get_joined_track()
+        if not joinedTrack.segments:
+            return WorkoutPhases([])
+
+        return PauseDetector().detect(joinedTrack.segments[0].points)
 
     def get_namespaces(self) -> dict[str, str]:
         return self._gpx.nsmap
