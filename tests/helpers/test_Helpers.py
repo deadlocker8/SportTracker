@@ -1,7 +1,17 @@
-from sporttracker.helpers.Helpers import format_file_size, format_percentage
+from sporttracker.helpers.Helpers import format_duration, format_file_size, format_percentage
 
 
 class TestHelpers:
+    def test_format_duration_none(self):
+        assert format_duration(None) == '--:--'
+
+    def test_format_duration(self):
+        assert format_duration(3725) == '1:02'
+
+    def test_format_duration_include_seconds(self):
+        assert format_duration(3725, include_seconds=True) == '1:02:05'
+        assert format_duration(45, include_seconds=True) == '0:00:45'
+
     def test_format_percentage_no_previous_value_should_return_infinity(self):
         assert format_percentage(0, 15) == '∞ %'
 

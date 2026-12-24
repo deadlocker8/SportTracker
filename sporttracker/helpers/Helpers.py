@@ -3,12 +3,16 @@ from urllib.parse import urlsplit
 import flask_babel
 
 
-def format_duration(value: int | None) -> str:
+def format_duration(value: int | None, include_seconds: bool = False) -> str:
     if value is None:
         return '--:--'
 
     hours = value // 3600
     minutes = value % 3600 // 60
+
+    if include_seconds:
+        seconds = value % 60
+        return f'{hours}:{str(minutes).zfill(2)}:{str(seconds).zfill(2)}'
 
     return f'{hours}:{str(minutes).zfill(2)}'
 
