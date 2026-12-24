@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-24 16:26+0100\n"
+"POT-Creation-Date: 2026-12-25 00:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -269,19 +269,19 @@ msgstr ""
 msgid "Maintenance does not exist anymore"
 msgstr ""
 
-#: ../map/MapBlueprint.py:203 ../map/MapBlueprint.py:245
+#: ../map/MapBlueprint.py:205 ../map/MapBlueprint.py:248
 msgid "Unknown shared link"
 msgstr ""
 
-#: ../map/MapBlueprint.py:221
+#: ../map/MapBlueprint.py:224
 msgid "Unknown planned tour"
 msgstr ""
 
-#: ../map/MapBlueprint.py:507
+#: ../map/MapBlueprint.py:510
 msgid "Unknown long-distance tour"
 msgstr ""
 
-#: ../map/MapBlueprint.py:514
+#: ../map/MapBlueprint.py:517
 #: ../templates/longDistanceTour/longDistanceTourForm.jinja2:155
 #: ../templates/map/mapLongDistanceTour.jinja2:105
 #: ../templates/map/mapLongDistanceTour.jinja2:191
@@ -645,7 +645,7 @@ msgstr ""
 msgid "Body Weight"
 msgstr ""
 
-#: ../templates/macros.jinja2:203 ../templates/map/mapMacros.jinja2:155
+#: ../templates/macros.jinja2:203 ../templates/map/mapMacros.jinja2:158
 #: ../templates/map/mapTileHunting.jinja2:6
 #: ../templates/settings/settings.jinja2:50
 msgid "Tile Hunting"
@@ -813,12 +813,12 @@ msgid "Type"
 msgstr ""
 
 #: ../templates/absence/absenceForm.jinja2:58
-#: ../templates/map/mapMacros.jinja2:308
+#: ../templates/map/mapMacros.jinja2:311
 msgid "Start date"
 msgstr ""
 
 #: ../templates/absence/absenceForm.jinja2:66
-#: ../templates/map/mapMacros.jinja2:312
+#: ../templates/map/mapMacros.jinja2:315
 msgid "End date"
 msgstr ""
 
@@ -832,7 +832,7 @@ msgid "No absences yet"
 msgstr ""
 
 #: ../templates/absence/absences.jinja2:39
-#: ../templates/map/mapMacros.jinja2:275 ../templates/map/mapMacros.jinja2:303
+#: ../templates/map/mapMacros.jinja2:278 ../templates/map/mapMacros.jinja2:306
 msgid "Date range"
 msgstr ""
 
@@ -909,8 +909,8 @@ msgstr ""
 #: ../templates/bodyWeight/bodyWeightForm.jinja2:50
 #: ../templates/maintenanceEvent/maintenanceEventForm.jinja2:59
 #: ../templates/map/mapLongDistanceTour.jinja2:115
-#: ../templates/map/mapSingleWorkout.jinja2:43
-#: ../templates/map/mapSingleWorkout.jinja2:117
+#: ../templates/map/mapSingleWorkout.jinja2:45
+#: ../templates/map/mapSingleWorkout.jinja2:142
 #: ../templates/workout/workoutMacros.jinja2:381
 msgid "Date"
 msgstr ""
@@ -1125,6 +1125,8 @@ msgstr ""
 #: ../templates/equipment/equipment.jinja2:126
 #: ../templates/equipment/equipmentMacros.jinja2:116
 #: ../templates/equipment/equipmentMacros.jinja2:177
+#: ../templates/map/mapSingleWorkout.jinja2:119
+#: ../templates/map/mapSingleWorkout.jinja2:220
 msgid "Active"
 msgstr ""
 
@@ -1186,7 +1188,7 @@ msgstr ""
 
 #: ../templates/equipment/equipmentMacros.jinja2:228
 #: ../templates/maintenance/maintenances.jinja2:125
-#: ../templates/map/mapMacros.jinja2:263
+#: ../templates/map/mapMacros.jinja2:266
 #: ../templates/plannedTour/plannedToursMacros.jinja2:260
 #: ../templates/search/searchMacros.jinja2:146
 msgid "Reset"
@@ -1194,7 +1196,7 @@ msgstr ""
 
 #: ../templates/equipment/equipmentMacros.jinja2:230
 #: ../templates/maintenance/maintenances.jinja2:127
-#: ../templates/map/mapMacros.jinja2:265
+#: ../templates/map/mapMacros.jinja2:268
 #: ../templates/plannedTour/plannedToursMacros.jinja2:262
 #: ../templates/workout/workoutMacros.jinja2:730
 msgid "Apply"
@@ -1202,7 +1204,7 @@ msgstr ""
 
 #: ../templates/equipment/equipmentMacros.jinja2:230
 #: ../templates/maintenance/maintenances.jinja2:127
-#: ../templates/map/mapMacros.jinja2:265
+#: ../templates/map/mapMacros.jinja2:268
 #: ../templates/plannedTour/plannedToursMacros.jinja2:262
 msgid "Applying..."
 msgstr ""
@@ -1454,20 +1456,20 @@ msgstr ""
 #: ../templates/map/mapLongDistanceTour.jinja2:133
 #: ../templates/map/mapPlannedTour.jinja2:41
 #: ../templates/map/mapPlannedTour.jinja2:116
-#: ../templates/map/mapSingleWorkout.jinja2:46
-#: ../templates/map/mapSingleWorkout.jinja2:121 ../user/UserEntity.py:95
+#: ../templates/map/mapSingleWorkout.jinja2:48
+#: ../templates/map/mapSingleWorkout.jinja2:146 ../user/UserEntity.py:95
 msgid "Distance"
 msgstr ""
 
 #: ../templates/map/mapLongDistanceTour.jinja2:119
-#: ../templates/map/mapSingleWorkout.jinja2:49
-#: ../templates/map/mapSingleWorkout.jinja2:125
+#: ../templates/map/mapSingleWorkout.jinja2:51
+#: ../templates/map/mapSingleWorkout.jinja2:150
 #: ../templates/workout/workoutMacros.jinja2:413 ../user/UserEntity.py:97
 msgid "Duration"
 msgstr ""
 
 #: ../templates/map/mapLongDistanceTour.jinja2:123
-#: ../templates/map/mapSingleWorkout.jinja2:153 ../user/UserEntity.py:103
+#: ../templates/map/mapSingleWorkout.jinja2:178 ../user/UserEntity.py:103
 msgid "Elevation Sum"
 msgstr ""
 
@@ -1487,163 +1489,163 @@ msgstr ""
 msgid "No stages"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:4
+#: ../templates/map/mapMacros.jinja2:6
 msgid "Acceleration"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:5
+#: ../templates/map/mapMacros.jinja2:7
 msgid "Altitude"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:6
+#: ../templates/map/mapMacros.jinja2:8
 msgid "Slope"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:7
-#: ../templates/map/mapSingleWorkout.jinja2:52
+#: ../templates/map/mapMacros.jinja2:9
+#: ../templates/map/mapSingleWorkout.jinja2:54
 msgid "Speed"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:8
+#: ../templates/map/mapMacros.jinja2:10
 msgid "Heart rate"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:9
+#: ../templates/map/mapMacros.jinja2:11
 msgid "Total Length: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:10
+#: ../templates/map/mapMacros.jinja2:12
 msgid "Max Elevation: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:11
+#: ../templates/map/mapMacros.jinja2:13
 msgid "Min Elevation: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:12
+#: ../templates/map/mapMacros.jinja2:14
 msgid "Avg Elevation: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:13
+#: ../templates/map/mapMacros.jinja2:15
 msgid "Total Time: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:14
+#: ../templates/map/mapMacros.jinja2:16
 msgid "Total Ascent: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:15
+#: ../templates/map/mapMacros.jinja2:17
 msgid "Total Descent: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:16
+#: ../templates/map/mapMacros.jinja2:18
 msgid "Min Slope: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:17
+#: ../templates/map/mapMacros.jinja2:19
 msgid "Max Slope: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:18
+#: ../templates/map/mapMacros.jinja2:20
 msgid "Avg Slope: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:19
+#: ../templates/map/mapMacros.jinja2:21
 msgid "Min Speed: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:20
+#: ../templates/map/mapMacros.jinja2:22
 msgid "Max Speed: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:21
+#: ../templates/map/mapMacros.jinja2:23
 msgid "Avg Speed: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:22
+#: ../templates/map/mapMacros.jinja2:24
 msgid "Min Acceleration: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:23
+#: ../templates/map/mapMacros.jinja2:25
 msgid "Max Acceleration: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:24
+#: ../templates/map/mapMacros.jinja2:26
 msgid "Avg Acceleration: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:25
+#: ../templates/map/mapMacros.jinja2:27
 msgid "y: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:26
+#: ../templates/map/mapMacros.jinja2:28
 msgid "x: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:27
+#: ../templates/map/mapMacros.jinja2:29
 msgid "t: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:28
+#: ../templates/map/mapMacros.jinja2:30
 msgid "T: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:29
+#: ../templates/map/mapMacros.jinja2:31
 msgid "m: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:30
+#: ../templates/map/mapMacros.jinja2:32
 msgid "v: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:31
+#: ../templates/map/mapMacros.jinja2:33
 msgid "a: "
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:32
+#: ../templates/map/mapMacros.jinja2:34
 msgid "Expand Legend"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:33
+#: ../templates/map/mapMacros.jinja2:35
 msgid "Collapse Legend"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:34
+#: ../templates/map/mapMacros.jinja2:36
 msgid "Reset zoom"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:131
+#: ../templates/map/mapMacros.jinja2:134
 #, python-format
 msgid "Show %(length)s linked Workouts"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:167
+#: ../templates/map/mapMacros.jinja2:170
 msgid "Show visited tiles"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:184
+#: ../templates/map/mapMacros.jinja2:187
 #: ../templates/map/mapTileHuntingHeatmap.jinja2:48
 msgid "Show grid"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:197
+#: ../templates/map/mapMacros.jinja2:200
 msgid "Only highlight new tiles"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:212
+#: ../templates/map/mapMacros.jinja2:215
 msgid "Show max square"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:229
+#: ../templates/map/mapMacros.jinja2:232
 msgid "Show max cluster"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:246
+#: ../templates/map/mapMacros.jinja2:249
 #: ../templates/settings/settings.jinja2:98
 msgid "Show planned tiles"
 msgstr ""
 
-#: ../templates/map/mapMacros.jinja2:273 ../templates/map/mapMacros.jinja2:281
+#: ../templates/map/mapMacros.jinja2:276 ../templates/map/mapMacros.jinja2:284
 msgid "Years"
 msgstr ""
 
@@ -1662,7 +1664,7 @@ msgid "Planned Tour"
 msgstr ""
 
 #: ../templates/map/mapPlannedTour.jinja2:31
-#: ../templates/map/mapSingleWorkout.jinja2:32
+#: ../templates/map/mapSingleWorkout.jinja2:34
 msgid "new tiles"
 msgstr ""
 
@@ -1687,15 +1689,15 @@ msgstr ""
 
 #: ../templates/map/mapPlannedTour.jinja2:57
 #: ../templates/map/mapPlannedTour.jinja2:136
-#: ../templates/map/mapSingleWorkout.jinja2:81
-#: ../templates/map/mapSingleWorkout.jinja2:161
+#: ../templates/map/mapSingleWorkout.jinja2:83
+#: ../templates/map/mapSingleWorkout.jinja2:186
 msgid "Min Height"
 msgstr ""
 
 #: ../templates/map/mapPlannedTour.jinja2:64
 #: ../templates/map/mapPlannedTour.jinja2:144
-#: ../templates/map/mapSingleWorkout.jinja2:88
-#: ../templates/map/mapSingleWorkout.jinja2:169
+#: ../templates/map/mapSingleWorkout.jinja2:90
+#: ../templates/map/mapSingleWorkout.jinja2:194
 msgid "Max Height"
 msgstr ""
 
@@ -1704,24 +1706,33 @@ msgid "Shared Workout"
 msgstr ""
 
 #: ../templates/map/mapSingleWorkout.jinja2:10
-#: ../templates/map/mapSingleWorkout.jinja2:39
-#: ../templates/map/mapSingleWorkout.jinja2:114
+#: ../templates/map/mapSingleWorkout.jinja2:41
+#: ../templates/map/mapSingleWorkout.jinja2:139
 msgid "Workout"
 msgstr ""
 
-#: ../templates/map/mapSingleWorkout.jinja2:67
+#: ../templates/map/mapSingleWorkout.jinja2:69
 msgid "Heart Rate"
 msgstr ""
 
-#: ../templates/map/mapSingleWorkout.jinja2:74
+#: ../templates/map/mapSingleWorkout.jinja2:76
 msgid "Elevation Gain"
 msgstr ""
 
-#: ../templates/map/mapSingleWorkout.jinja2:129
+#: ../templates/map/mapSingleWorkout.jinja2:115
+msgid "Active and pause time"
+msgstr ""
+
+#: ../templates/map/mapSingleWorkout.jinja2:123
+#: ../templates/map/mapSingleWorkout.jinja2:220
+msgid "Pause"
+msgstr ""
+
+#: ../templates/map/mapSingleWorkout.jinja2:154
 msgid "Avg. Speed"
 msgstr ""
 
-#: ../templates/map/mapSingleWorkout.jinja2:145
+#: ../templates/map/mapSingleWorkout.jinja2:170
 msgid "Avg. Heart Rate"
 msgstr ""
 
