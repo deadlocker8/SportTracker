@@ -16,7 +16,11 @@ class HeartRateService:
 
     @staticmethod
     def get_heart_rate_data(workout_id: int) -> list[HeartRateEntity]:
-        return HeartRateEntity.query.filter(HeartRateEntity.workout_id == workout_id).all()
+        return (
+            HeartRateEntity.query.filter(HeartRateEntity.workout_id == workout_id)
+            .order_by(HeartRateEntity.timestamp.asc())
+            .all()
+        )
 
     @staticmethod
     def delete_heart_rate_data(workout_id: int) -> None:
