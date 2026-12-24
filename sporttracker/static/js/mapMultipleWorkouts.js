@@ -53,6 +53,8 @@ function initMap(itemSortFunction, onRouteSelectedCallback, showResetButton, spe
 
     map.on('plugins_loaded', function(e)
     {
+        fixElevationLegendLayout();
+
         L.GpxGroup.include({
             _onRouteMouseOver: function(route, polyline)
             {
@@ -84,7 +86,18 @@ function initMap(itemSortFunction, onRouteSelectedCallback, showResetButton, spe
                     const gpxInfoForWorkout = getGpxInfoById(workoutId);
 
                     geojson.name = '<a href="' + gpxInfoForWorkout.workoutUrl + '" target="_blank" class="map-layer-link" data-name="' + gpxInfoForWorkout.workoutName + '">' + gpxInfoForWorkout.workoutName + '</a>'
-                    this._loadRoute(geojson, gpxInfoForWorkout.gpxUrl);
+
+                    if(!gpxInfoForWorkout.heartRateUrl)
+                    {
+                        this._loadRoute(geojson, gpxInfoForWorkout.gpxUrl);
+                        return;
+                    }
+
+                    fetchHeartRateData(gpxInfoForWorkout.heartRateUrl).then(heartRateData =>
+                    {
+                        injectHeartRateIntoGeoJson(geojson, heartRateData);
+                        this._loadRoute(geojson, gpxInfoForWorkout.gpxUrl);
+                    });
                 }
             },
             _loadRoute: function(data, gpxUrl)
@@ -127,11 +140,17 @@ function initMap(itemSortFunction, onRouteSelectedCallback, showResetButton, spe
             });
         }
 
+        const elevationSettings = initElevationChartSettings(false, speedMode, 'inline');
+        if(gpxInfo.some(info => info.heartRateUrl))
+        {
+            enableHeartRateChart(elevationSettings);
+        }
+
         let routes = L.gpxGroup(workouts, {
             points: [],
             point_options: {},
             elevation: true,
-            elevation_options: initElevationChartSettings(false, speedMode, 'inline'),
+            elevation_options: elevationSettings,
             legend: true,
             distanceMarkers: false
         });

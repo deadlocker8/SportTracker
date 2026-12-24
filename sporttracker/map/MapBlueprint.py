@@ -44,6 +44,7 @@ from sporttracker.tileHunting.VisitedTileService import VisitedTileService
 from sporttracker.user.UserEntity import get_user_by_tile_hunting_shared_code
 from sporttracker.workout.distance.DistanceWorkoutEntity import DistanceWorkout
 from sporttracker.workout.distance.DistanceWorkoutService import DistanceWorkoutService
+from sporttracker.workout.heartRate.HeartRateService import HeartRateService
 from sporttracker.workout.WorkoutModel import DistanceWorkoutModel
 from sporttracker.workout.WorkoutService import WorkoutService
 from sporttracker.workout.WorkoutType import WorkoutType
@@ -52,8 +53,8 @@ LOGGER = logging.getLogger(Constants.APP_NAME)
 
 
 def createGpxInfo(
-    workoutId: int, workoutName: str, workoutStartTime: datetime, workoutType: WorkoutType
-) -> dict[str, str | int]:
+    workoutId: int, workoutName: str, workoutStartTime: datetime, workoutType: WorkoutType, hasHeartRateData: bool
+) -> dict[str, str | int | None]:
     if workoutType == WorkoutType.FITNESS:
         workoutUrl = url_for('fitnessWorkouts.edit', workout_id=workoutId)
     else:
@@ -66,6 +67,7 @@ def createGpxInfo(
             workout_id=workoutId,
             file_format=GpxService.GPX_FILE_EXTENSION,
         ),
+        'heartRateUrl': url_for('workouts.getHeartRateData', workout_id=workoutId) if hasHeartRateData else None,
         'workoutUrl': workoutUrl,
         'workoutName': f'{workoutStartTime.strftime(DateFormats.DATE_FORMAT_DATE)} - {__escape_name(workoutName)}',
     }
@@ -135,9 +137,19 @@ def construct_blueprint(
 
         workouts = query.all()
 
+        workoutIdsWithHeartRateData = HeartRateService.get_workout_ids_with_heart_rate_data([w[0] for w in workouts])
+
         for workout in workouts:
             workoutId, workoutName, workoutStartTime, workoutType = workout
-            gpxInfo.append(createGpxInfo(workoutId, workoutName, workoutStartTime, workoutType))
+            gpxInfo.append(
+                createGpxInfo(
+                    workoutId,
+                    workoutName,
+                    workoutStartTime,
+                    workoutType,
+                    workoutId in workoutIdsWithHeartRateData,
+                )
+            )
 
         return render_template(
             'map/mapMultipleWorkouts.jinja2',
@@ -174,6 +186,9 @@ def construct_blueprint(
                 workout_id=workout_id,
                 file_format=GpxService.GPX_FILE_EXTENSION,
             ),
+            heartRateUrl=url_for('workouts.getHeartRateData', workout_id=workout_id)
+            if HeartRateService.has_heart_rate_data(workout_id)
+            else None,
             editUrl=url_for('distanceWorkouts.edit', workout_id=workout_id),
             tileRenderUrl=url_for('maps.tileOverlay'),
             tileHuntingFilterState=get_tile_hunting_filter_state_by_user(current_user.id),

@@ -20,6 +20,15 @@
     stroke-opacity: 0.8;
 }
 
+.custom-theme.elevation-control .area path.heart,
+.custom-theme .legend-heart rect {
+    fill: var(--bs-danger);
+    fill-opacity: 0.8;
+    stroke: var(--bs-dark);
+    stroke-width: 2;
+    stroke-opacity: 0.8;
+}
+
 .elevation-control .tooltip {
     opacity: 1;
 }

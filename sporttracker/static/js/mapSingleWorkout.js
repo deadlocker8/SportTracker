@@ -30,6 +30,8 @@ function initMap()
 
     map.on('plugins_loaded', function(e)
     {
+        fixElevationLegendLayout();
+
         L.Control.Elevation.include({
             _initHotLine: function(layer)
             {
@@ -78,7 +80,28 @@ function initMap()
             }
         });
 
-        let controlElevation = L.control.elevation(initElevationChartSettings('speed', 'disabled', false)).addTo(map);
-        controlElevation.load(gpxUrl);
+        const elevationSettings = initElevationChartSettings('speed', 'disabled', false);
+        if(heartRateUrl === null)
+        {
+            L.control.elevation(elevationSettings).addTo(map).load(gpxUrl);
+            return;
+        }
+
+        enableHeartRateChart(elevationSettings);
+        loadTrackWithHeartRate(L.control.elevation(elevationSettings).addTo(map));
+    });
+}
+
+function loadTrackWithHeartRate(controlElevation)
+{
+    const gpxPromise = fetch(gpxUrl).then(response => response.text());
+
+    Promise.all([gpxPromise, fetchHeartRateData(heartRateUrl)]).then(([gpxText, heartRateData]) =>
+    {
+        controlElevation._parseFromString(gpxText).then(geojson =>
+        {
+            injectHeartRateIntoGeoJson(geojson, heartRateData);
+            controlElevation.load(JSON.stringify(geojson));
+        });
     });
 }

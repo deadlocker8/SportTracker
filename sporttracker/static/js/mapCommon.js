@@ -1,3 +1,5 @@
+const ELEVATION_LEGEND_ITEM_GAP = 15;
+
 function initElevationChartSettings(hotlineMode, speedMode, summaryMode)
 {
     return {
@@ -22,6 +24,49 @@ function initElevationChartSettings(hotlineMode, speedMode, summaryMode)
         height: document.documentElement.clientHeight * 0.22,
         downloadLink: false
     }
+}
+
+/*
+ * leaflet-elevation places legend items at fixed distances, which leads to overlapping items for long labels.
+ * Therefore, the legend items are re-arranged based on their actual width after each chart update.
+ */
+function fixElevationLegendLayout()
+{
+    const prototype = L.Control.Elevation.prototype;
+    const originalUpdateChart = prototype._updateChart;
+    prototype._updateChart = function()
+    {
+        originalUpdateChart.apply(this, arguments);
+        if(this._container)
+        {
+            layoutElevationLegend(this._container);
+        }
+    };
+}
+
+function layoutElevationLegend(container)
+{
+    const items = Array.from(container.querySelectorAll('.legend-item'));
+    if(items.length < 2)
+    {
+        return;
+    }
+
+    const boxes = items.map(item => item.getBBox());
+
+    // leaflet-elevation positions the legend rect of each item at (chart width / 2 - 50)
+    const center = boxes[0].x + 50;
+    const totalWidth = boxes.reduce((sum, box) => sum + box.width, 0) + ELEVATION_LEGEND_ITEM_GAP * (items.length - 1);
+
+    let currentX = center - totalWidth / 2;
+    items.forEach((item, i) =>
+    {
+        const transform = item.transform.baseVal.consolidate();
+        const translateY = transform ? transform.matrix.f : 0;
+
+        item.setAttribute('transform', 'translate(' + (currentX - boxes[i].x) + ',' + translateY + ')');
+        currentX += boxes[i].width + ELEVATION_LEGEND_ITEM_GAP;
+    });
 }
 
 function initMapBase()

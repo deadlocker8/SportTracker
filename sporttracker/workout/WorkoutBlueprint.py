@@ -117,6 +117,7 @@ def construct_blueprint(notification_service: NotificationService):
 
         return jsonify(
             {
+                'startTime': workout.start_time.isoformat(),
                 'timestamps': timestamps,
                 'values': values,
                 'min': f'{min(values)} bpm',
