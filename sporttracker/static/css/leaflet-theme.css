@@ -38,6 +38,10 @@
     justify-content: space-evenly;
 }
 
+.elevation-summary:empty {
+    display: none;
+}
+
 .elevation-summary .summarylabel {
     font-weight: bold;
 }
