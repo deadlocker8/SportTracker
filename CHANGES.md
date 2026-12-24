@@ -4,6 +4,7 @@
 - add: new API version v2.4.0: month goals now contain the reduced goal values and the number of absence days (#327)
 - add: heart rate data is now also shown as a chart on the map alongside elevation and speed (#328)
 - fix: heart-rate chart is working again (#325)
+- fix: ensure leaflet-elevation dependencies are loaded from js bundle and not unpkg (#329)
 
 # 2.4.0 - (18.11.26)
 - add: equipment: date of purchase is no longer a mandatory input field (#321)

@@ -10,9 +10,7 @@ function initElevationChartSettings(hotlineMode, speedMode, summaryMode)
         imperial: false,
         closeBtn: false,
         altitude: true,
-        slope: false,
         speed: speedMode,
-        acceleration: false,
         time: 'summary',
         legend: true,
         followMarker: false,
@@ -22,7 +20,9 @@ function initElevationChartSettings(hotlineMode, speedMode, summaryMode)
         distance: true,
         edgeScale: false,
         height: document.documentElement.clientHeight * 0.22,
-        downloadLink: false
+        downloadLink: false,
+        // only these handlers are part of the leaflet bundle
+        handlers: ['Distance', 'Time', 'Altitude', 'Speed']
     }
 }
 
@@ -94,15 +94,8 @@ function initMapBase()
         zoomControl: {
             position: 'topright'
         },
-        plugins: [
-            'd3@7.8.4/dist/d3.min.js',
-            '@tmcw/togeojson@5.6.2/dist/togeojson.umd.js',
-            'leaflet-geometryutil@0.9.3/src/leaflet.geometryutil.js',
-            'leaflet-almostover@1.0.1/src/leaflet.almostover.js',
-            '@raruto/leaflet-elevation@2.5.1/dist/leaflet-elevation.min.css',
-            '@raruto/leaflet-elevation@2.5.1/dist/leaflet-elevation.min.js',
-            '@raruto/leaflet-elevation@2.5.1/libs/leaflet-gpxgroup.js',
-        ]
+        includeLeafletCSS: false,
+        includeLeafletUICSS: false,
     }).setView([51, 13], 6);
 
     let attributionControl = L.control.attribution({position: 'bottomleft'}).addTo(map);

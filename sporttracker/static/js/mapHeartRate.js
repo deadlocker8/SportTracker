@@ -4,7 +4,7 @@ const MILLIS_PER_HOUR = 60 * 60 * 1000;
 function enableHeartRateChart(settings)
 {
     settings.heart = 'disabled';
-    settings.handlers = ['Distance', 'Time', 'Altitude', 'Slope', 'Speed', 'Acceleration', Promise.resolve({HeartRate: createHeartRateHandler})];
+    settings.handlers = [...settings.handlers, Promise.resolve({HeartRate: createHeartRateHandler})];
 }
 
 function createHeartRateHandler()

@@ -51,181 +51,175 @@ function initMap(itemSortFunction, onRouteSelectedCallback, showResetButton, spe
         }
     }
 
-    map.on('plugins_loaded', function(e)
-    {
-        fixElevationLegendLayout();
+    fixElevationLegendLayout();
 
-        L.GpxGroup.include({
-            _onRouteMouseOver: function(route, polyline)
+    L.GpxGroup.include({
+        _onRouteMouseOver: function(route, polyline)
+        {
+        },
+        _onRouteClick: function(route, polyline)
+        {
+            this.highlight(route, polyline);
+            if(this.options.legend)
             {
-            },
-            _onRouteClick: function(route, polyline)
+                this.setSelection(route);
+                L.DomUtil.get('legend_' + route._leaflet_id).parentNode.previousSibling.click();
+            }
+        },
+        _onRouteSelected: function(route, polyline) {
+            if(route.isSelected())
             {
-                this.highlight(route, polyline);
-                if(this.options.legend)
-                {
-                    this.setSelection(route);
-                    L.DomUtil.get('legend_' + route._leaflet_id).parentNode.previousSibling.click();
-                }
-            },
-            _onRouteSelected: function(route, polyline) {
-                if(route.isSelected())
-                {
-                    onRouteSelectedCallback(route);
-                }
-                else
-                {
-                    this.unhighlight(route, polyline);
-                }
-            },
-            _loadGeoJSON: function(geojson, fallbackName)
+                onRouteSelectedCallback(route);
+            }
+            else
             {
-                if(geojson)
-                {
-                    const workoutId = fallbackName;
-                    const gpxInfoForWorkout = getGpxInfoById(workoutId);
+                this.unhighlight(route, polyline);
+            }
+        },
+        _loadGeoJSON: function(geojson, fallbackName)
+        {
+            if(geojson)
+            {
+                const workoutId = fallbackName;
+                const gpxInfoForWorkout = getGpxInfoById(workoutId);
 
-                    geojson.name = '<a href="' + gpxInfoForWorkout.workoutUrl + '" target="_blank" class="map-layer-link" data-name="' + gpxInfoForWorkout.workoutName + '">' + gpxInfoForWorkout.workoutName + '</a>'
+                geojson.name = '<a href="' + gpxInfoForWorkout.workoutUrl + '" target="_blank" class="map-layer-link" data-name="' + gpxInfoForWorkout.workoutName + '">' + gpxInfoForWorkout.workoutName + '</a>'
 
-                    if(!gpxInfoForWorkout.heartRateUrl)
-                    {
-                        this._loadRoute(geojson, gpxInfoForWorkout.gpxUrl);
-                        return;
-                    }
-
-                    fetchHeartRateData(gpxInfoForWorkout.heartRateUrl).then(heartRateData =>
-                    {
-                        injectHeartRateIntoGeoJson(geojson, heartRateData);
-                        this._loadRoute(geojson, gpxInfoForWorkout.gpxUrl);
-                    });
-                }
-            },
-            _loadRoute: function(data, gpxUrl)
-            {
-                if(!data)
+                if(!gpxInfoForWorkout.heartRateUrl)
                 {
+                    this._loadRoute(geojson, gpxInfoForWorkout.gpxUrl);
                     return;
                 }
 
-                var line_style = {
-                    color: this._uniqueColors(this._tracks.length)[this._tracks.indexOf(gpxUrl)],  // access color by real index in workouts array instead of count of loaded elements
-                    opacity: 0.75,
-                    weight: 5,
-                    distanceMarkers: this.options.distanceMarkers_options,
-                };
-
-                var route = L.geoJson(data, {
-                    name: data.name || '',
-                    style: (feature) => line_style,
-                    distanceMarkers: line_style.distanceMarkers,
-                    originalStyle: line_style,
-                    filter: feature => feature.geometry.type != "Point",
-                });
-
-                this._elevation.import(this._elevation.__LGEOMUTIL).then(() =>
+                fetchHeartRateData(gpxInfoForWorkout.heartRateUrl).then(heartRateData =>
                 {
-                    route.addTo(this._layers);
-
-                    route.eachLayer((layer) => this._onEachRouteLayer(route, layer));
-                    this._onEachRouteLoaded(route);
+                    injectHeartRateIntoGeoJson(geojson, heartRateData);
+                    this._loadRoute(geojson, gpxInfoForWorkout.gpxUrl);
                 });
-            },
-        });
-
-        function getGpxInfoById(workoutId)
+            }
+        },
+        _loadRoute: function(data, gpxUrl)
         {
-            return gpxInfo.find(info =>
+            if(!data)
             {
-                return info.workoutId === parseInt(workoutId);
+                return;
+            }
+
+            var line_style = {
+                color: this._uniqueColors(this._tracks.length)[this._tracks.indexOf(gpxUrl)],  // access color by real index in workouts array instead of count of loaded elements
+                opacity: 0.75,
+                weight: 5,
+                distanceMarkers: this.options.distanceMarkers_options,
+            };
+
+            var route = L.geoJson(data, {
+                name: data.name || '',
+                style: (feature) => line_style,
+                distanceMarkers: line_style.distanceMarkers,
+                originalStyle: line_style,
+                filter: feature => feature.geometry.type != "Point",
             });
-        }
 
-        const elevationSettings = initElevationChartSettings(false, speedMode, 'inline');
-        if(gpxInfo.some(info => info.heartRateUrl))
+            route.addTo(this._layers);
+
+            route.eachLayer((layer) => this._onEachRouteLayer(route, layer));
+            this._onEachRouteLoaded(route);
+        },
+    });
+
+    function getGpxInfoById(workoutId)
+    {
+        return gpxInfo.find(info =>
         {
-            enableHeartRateChart(elevationSettings);
-        }
-
-        let routes = L.gpxGroup(workouts, {
-            points: [],
-            point_options: {},
-            elevation: true,
-            elevation_options: elevationSettings,
-            legend: true,
-            distanceMarkers: false
+            return info.workoutId === parseInt(workoutId);
         });
+    }
 
-        routes._legend.options.sortLayers = true
-        routes._legend.options.sortFunction = itemSortFunction
+    const elevationSettings = initElevationChartSettings(false, speedMode, 'inline');
+    if(gpxInfo.some(info => info.heartRateUrl))
+    {
+        enableHeartRateChart(elevationSettings);
+    }
 
-        routes.addTo(map);
+    let routes = L.gpxGroup(workouts, {
+        points: [],
+        point_options: {},
+        elevation: true,
+        elevation_options: elevationSettings,
+        legend: true,
+        distanceMarkers: false
+    });
 
-        let numberOfLoadedLayers = 0;
-        let legendItemAlreadyClicked = false;
-        map.on('layeradd', function(evt)
+    routes._legend.options.sortLayers = true
+    routes._legend.options.sortFunction = itemSortFunction
+
+    routes.addTo(map);
+
+    let numberOfLoadedLayers = 0;
+    let legendItemAlreadyClicked = false;
+    map.on('layeradd', function(evt)
+    {
+        if(evt.layer._latlngs !== undefined)
         {
-            if(evt.layer._latlngs !== undefined)
-            {
-                numberOfLoadedLayers++;
-            }
+            numberOfLoadedLayers++;
+        }
 
-            if(numberOfLoadedLayers === workouts.length && !legendItemAlreadyClicked)
+        if(numberOfLoadedLayers === workouts.length && !legendItemAlreadyClicked)
+        {
+            setTimeout(function()
             {
-                setTimeout(function()
+                let firstLegendItem = document.querySelector('.leaflet-right .leaflet-control-layers-base label');
+                firstLegendItem.click();
+                legendItemAlreadyClicked = true;
+                map.fitBounds(routes.getBounds());
+            }, 500);
+        }
+    });
+
+    const stateChangingButton = L.easyButton({
+        position: 'topright',
+        states: [
+            {
+                stateName: 'collapse-layers',
+                icon: '<i class="material-symbols-outlined">layers_clear</i>',
+                title: map_locale['button_collapse_layers'],
+                onClick: function(btn, map)
                 {
-                    let firstLegendItem = document.querySelector('.leaflet-right .leaflet-control-layers-base label');
-                    firstLegendItem.click();
-                    legendItemAlreadyClicked = true;
-                    map.fitBounds(routes.getBounds());
-                }, 500);
-            }
-        });
+                    routes._legend.collapse();
+                    btn.state('expand-layers');
+                }
+            },
+            {
+                stateName: 'expand-layers',
+                icon: '<i class="material-symbols-outlined">layers</i>',
+                title: map_locale['button_expand_layers'],
+                onClick: function(btn, map)
+                {
+                    routes._legend.expand();
+                    btn.state('collapse-layers');
+                }
+            }]
+    });
+    stateChangingButton.addTo(map);
 
-        const stateChangingButton = L.easyButton({
+    if(showResetButton)
+    {
+        const resetButton = L.easyButton({
             position: 'topright',
             states: [
                 {
                     stateName: 'collapse-layers',
-                    icon: '<i class="material-symbols-outlined">layers_clear</i>',
-                    title: map_locale['button_collapse_layers'],
+                    icon: '<i class="material-symbols-outlined">zoom_out_map</i>',
+                    title: map_locale['button_reset'],
                     onClick: function(btn, map)
                     {
-                        routes._legend.collapse();
-                        btn.state('expand-layers');
+                        map.fitBounds(routes.getBounds());
                     }
-                },
-                {
-                    stateName: 'expand-layers',
-                    icon: '<i class="material-symbols-outlined">layers</i>',
-                    title: map_locale['button_expand_layers'],
-                    onClick: function(btn, map)
-                    {
-                        routes._legend.expand();
-                        btn.state('collapse-layers');
-                    }
-                }]
+                }
+            ]
         });
-        stateChangingButton.addTo(map);
-
-        if(showResetButton)
-        {
-            const resetButton = L.easyButton({
-                position: 'topright',
-                states: [
-                    {
-                        stateName: 'collapse-layers',
-                        icon: '<i class="material-symbols-outlined">zoom_out_map</i>',
-                        title: map_locale['button_reset'],
-                        onClick: function(btn, map)
-                        {
-                            map.fitBounds(routes.getBounds());
-                        }
-                    }
-                ]
-            });
-            resetButton.addTo(map);
-        }
-    });
+        resetButton.addTo(map);
+    }
 }
 
 const PATTERN_WORKOUT_NAME = /(\d{4}-\d{2}-\d{2} - .*)<\/a>/;

@@ -78,10 +78,9 @@ module.exports = {
                 ]
             },
             {
+                // inline images referenced by css as data urls (only the bundled js/css files are deployed, see Dockerfile)
                 test: /\.(png|svg|jpg|gif)$/,
-                use: {
-                    loader: "file-loader",
-                },
+                type: 'asset/inline',
             },
         ]
     }

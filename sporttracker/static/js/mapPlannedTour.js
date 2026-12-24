@@ -27,9 +27,6 @@ function initMap()
         initTileHuntingVectorLayer(map, tileApiUrl, isGridActive);
     }
 
-    map.on('plugins_loaded', function(e)
-    {
-        let controlElevation = L.control.elevation(initElevationChartSettings(false, false, false)).addTo(map);
-        controlElevation.load(gpxUrl);
-    });
+    let controlElevation = L.control.elevation(initElevationChartSettings(false, false, false)).addTo(map);
+    controlElevation.load(gpxUrl);
 }
