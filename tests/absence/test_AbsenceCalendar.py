@@ -21,8 +21,7 @@ def prepare_test_data(app):
 
 class TestAbsenceCalendar(SeleniumTestBaseClass):
     def test_calendar_no_absences(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/charts/calendar/2026'))
+        self.login(selenium, '/charts/calendar/2026')
 
         assert len(selenium.find_elements(By.CSS_SELECTOR, CALENDAR_ABSENCE_CELL_SELECTOR)) == 0
         assert len(selenium.find_elements(By.CSS_SELECTOR, '.calendar-legend-cell.absence-day')) == 1
@@ -30,8 +29,7 @@ class TestAbsenceCalendar(SeleniumTestBaseClass):
     def test_calendar_absence_is_cut_to_selected_year(self, server, selenium: WebDriver, app):
         add_absence(app, AbsenceType.VACATION, date(2025, 12, 30), date(2026, 1, 2))
 
-        self.login(selenium)
-        selenium.get(self.build_url('/charts/calendar/2026'))
+        self.login(selenium, '/charts/calendar/2026')
 
         cells = selenium.find_elements(By.CSS_SELECTOR, CALENDAR_ABSENCE_CELL_SELECTOR)
         assert [cell.text for cell in cells] == ['1', '2']
@@ -46,8 +44,7 @@ class TestAbsenceCalendar(SeleniumTestBaseClass):
         add_absence(app, AbsenceType.VACATION, date(2026, 3, 1), date(2026, 3, 3))
         add_absence(app, AbsenceType.SICKNESS, date(2026, 3, 3), date(2026, 3, 4))
 
-        self.login(selenium)
-        selenium.get(self.build_url('/charts/calendar/2026'))
+        self.login(selenium, '/charts/calendar/2026')
 
         cells = selenium.find_elements(By.CSS_SELECTOR, CALENDAR_ABSENCE_CELL_SELECTOR)
         assert [cell.text for cell in cells] == ['1', '2', '3', '4']

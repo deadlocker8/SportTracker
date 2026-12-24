@@ -1,12 +1,15 @@
-import base64
 import os
 import threading
 
 import pytest
+from selenium import webdriver
+from selenium.common.exceptions import NoAlertPresentException, WebDriverException
 from werkzeug.serving import make_server
 
 from sporttracker.SportTracker import create_test_app
 from tests.TestConstants import TEST_PORT
+
+SCREENSHOT_FOLDER_PATH = os.path.join(os.path.dirname(__file__), 'screenshots')
 
 
 class ServerThread(threading.Thread):
@@ -37,28 +40,58 @@ def app():
     yield appInstance
 
 
-@pytest.fixture
-def server(app, driver):
+@pytest.fixture(scope='session')
+def browser():
+    options = webdriver.FirefoxOptions()
+    options.add_argument('--headless')
+
+    driver = webdriver.Firefox(options=options)
     driver.set_window_size(1920, 1080)
 
+    yield driver
+
+    driver.quit()
+
+
+@pytest.fixture
+def selenium(browser):
+    yield browser
+
+    _reset_browser(browser)
+
+
+def _reset_browser(driver: webdriver.Firefox) -> None:
+    try:
+        driver.switch_to.alert.dismiss()
+    except NoAlertPresentException:
+        pass
+
+    driver.delete_all_cookies()
+    driver.get('about:blank')
+
+
+@pytest.fixture
+def server(app, selenium):
     serverThread = ServerThread(app)
     serverThread.start()
     yield serverThread
     serverThread.shutdown()
 
 
-@pytest.fixture
-def firefox_options(firefox_options):
-    firefox_options.add_argument('--headless')
-    return firefox_options
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
 
+    if report.when not in ('setup', 'call') or not report.failed:
+        return
 
-def pytest_selenium_capture_debug(item, report, extra):
-    for log_type in extra:
-        if log_type['name'] == 'Screenshot':
-            imageFolderPath = os.path.join(os.path.dirname(__file__), 'screenshots')
-            os.makedirs(imageFolderPath, exist_ok=True)
-            imagePath = os.path.join(imageFolderPath, f'{item.name}.png')
-            content = base64.b64decode(log_type['content'].encode('utf-8'))
-            with open(imagePath, 'wb') as f:
-                f.write(content)
+    driver = item.funcargs.get('selenium')
+    if driver is None:
+        return
+
+    os.makedirs(SCREENSHOT_FOLDER_PATH, exist_ok=True)
+    try:
+        driver.save_screenshot(os.path.join(SCREENSHOT_FOLDER_PATH, f'{item.name}.png'))
+    except WebDriverException as e:
+        print(f'Could not save screenshot for {item.name}: {e}')

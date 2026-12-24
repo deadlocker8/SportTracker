@@ -28,8 +28,7 @@ def add_body_weight_entry(app, date: datetime, weight: int) -> None:
 
 class TestBodyWeightOverview(SeleniumTestBaseClass):
     def test_body_weight_page_no_entries(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/bodyWeight/'))
+        self.login(selenium, '/bodyWeight/')
 
         assert 'Body Weight' in selenium.find_element(By.CLASS_NAME, 'headline-text').text
 
@@ -42,8 +41,7 @@ class TestBodyWeightOverview(SeleniumTestBaseClass):
         add_body_weight_entry(app, datetime(2024, 1, 1, 15, 0), 80000)
         add_body_weight_entry(app, datetime(2024, 1, 2, 15, 0), 80400)
 
-        self.login(selenium)
-        selenium.get(self.build_url('/bodyWeight/'))
+        self.login(selenium, '/bodyWeight/')
 
         assert len(selenium.find_elements(By.CSS_SELECTOR, 'tbody tr')) == 2
 
@@ -56,8 +54,7 @@ class TestBodyWeightOverview(SeleniumTestBaseClass):
 
 class TestBodyWeightAdd(SeleniumTestBaseClass):
     def __open_add_form(self, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/bodyWeight/add'))
+        self.login(selenium, '/bodyWeight/add')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'New Body Weight Entry')
@@ -90,8 +87,7 @@ class TestBodyWeightAdd(SeleniumTestBaseClass):
 
 class TestBodyWeightEdit(SeleniumTestBaseClass):
     def __open_edit_form(self, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/bodyWeight/edit/1'))
+        self.login(selenium, '/bodyWeight/edit/1')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element(
@@ -128,8 +124,7 @@ class TestBodyWeightDelete(SeleniumTestBaseClass):
     def test_delete_body_weight_entry(self, server, selenium: WebDriver, app):
         add_body_weight_entry(app, datetime(2024, 1, 1, 15, 30), 80000)
 
-        self.login(selenium)
-        selenium.get(self.build_url('/bodyWeight/'))
+        self.login(selenium, '/bodyWeight/')
 
         selenium.find_element(By.CSS_SELECTOR, 'a[data-bs-toggle="modal"]').click()
         WebDriverWait(selenium, 5).until(
@@ -157,8 +152,7 @@ class TestBodyWeightBmi(SeleniumTestBaseClass):
         self.__set_height(app, 180)
         add_body_weight_entry(app, datetime(2024, 1, 1, 15, 30), 80000)
 
-        self.login(selenium)
-        selenium.get(self.build_url('/bodyWeight/'))
+        self.login(selenium, '/bodyWeight/')
 
         sectionText = selenium.find_element(By.CSS_SELECTOR, 'section').text
         assert 'BMI' in sectionText

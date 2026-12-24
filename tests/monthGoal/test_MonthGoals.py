@@ -59,15 +59,13 @@ class TestMonthGoals(SeleniumTestBaseClass):
         raise ValueError(f'Could not find year button for {year}')
 
     def test_month_goals_no_goals(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/goals'))
+        self.login(selenium, '/goals')
         assert 'Month Goals' in selenium.find_element(By.CLASS_NAME, 'headline-text').text
 
     def test_month_goals_without_year_shows_current_year(self, server, selenium: WebDriver, app):
         currentYear = datetime.now().year
         self.__create_distance_goals(app, [currentYear - 1])
-        self.login(selenium)
-        selenium.get(self.build_url('/goals'))
+        self.login(selenium, '/goals')
 
         # the year selection is not persisted, so opening the page always starts with the current year
         assert selenium.current_url.endswith('/goals/')
@@ -77,8 +75,7 @@ class TestMonthGoals(SeleniumTestBaseClass):
     def test_month_goals_year_selector_shows_only_goals_of_selected_year(self, server, selenium: WebDriver, app):
         currentYear = datetime.now().year
         self.__create_distance_goals(app, [currentYear - 1, currentYear])
-        self.login(selenium)
-        selenium.get(self.build_url(f'/goals/{currentYear}'))
+        self.login(selenium, f'/goals/{currentYear}')
 
         assert self.__get_selected_year(selenium) == str(currentYear)
         assert len(selenium.find_elements(By.CSS_SELECTOR, 'section .d-lg-block .progress')) == 1
@@ -92,8 +89,7 @@ class TestMonthGoals(SeleniumTestBaseClass):
     def test_month_goals_without_goals_for_selected_year_shows_placeholder(self, server, selenium: WebDriver, app):
         currentYear = datetime.now().year
         self.__create_distance_goals(app, [currentYear - 1])
-        self.login(selenium)
-        selenium.get(self.build_url(f'/goals/{currentYear}'))
+        self.login(selenium, f'/goals/{currentYear}')
 
         assert self.__get_selected_year(selenium) == str(currentYear)
         assert len(selenium.find_elements(By.CSS_SELECTOR, 'section .d-lg-block .progress')) == 0
@@ -102,8 +98,7 @@ class TestMonthGoals(SeleniumTestBaseClass):
 
 class TestMonthGoalsDistance(SeleniumTestBaseClass):
     def __open_form(self, selenium, index, expectedTitle):
-        self.login(selenium)
-        selenium.get(self.build_url('/goals'))
+        self.login(selenium, '/goals')
 
         # open goal chooser
         selenium.find_element(By.CLASS_NAME, 'headline').find_element(By.TAG_NAME, 'a').click()
@@ -170,8 +165,7 @@ class TestMonthGoalsDistance(SeleniumTestBaseClass):
 
 class TestMonthGoalsCount(SeleniumTestBaseClass):
     def __open_form(self, selenium, index, expectedTitle):
-        self.login(selenium)
-        selenium.get(self.build_url('/goals'))
+        self.login(selenium, '/goals')
 
         # open goal chooser
         selenium.find_element(By.CLASS_NAME, 'headline').find_element(By.TAG_NAME, 'a').click()
@@ -238,8 +232,7 @@ class TestMonthGoalsCount(SeleniumTestBaseClass):
 
 class TestMonthGoalsDuration(SeleniumTestBaseClass):
     def __open_form(self, selenium, index, expectedTitle):
-        self.login(selenium)
-        selenium.get(self.build_url('/goals'))
+        self.login(selenium, '/goals')
 
         # open goal chooser
         selenium.find_element(By.CLASS_NAME, 'headline').find_element(By.TAG_NAME, 'a').click()

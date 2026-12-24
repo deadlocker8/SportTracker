@@ -147,8 +147,7 @@ class TestSearch(SeleniumTestBaseClass):
         )
 
     def test_search_text_is_prefilled_and_filters_are_visible(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/search/search?searchText=Ride'))
+        self.login(selenium, '/search/search?searchText=Ride')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Search Results')
@@ -168,8 +167,7 @@ class TestSearch(SeleniumTestBaseClass):
         self.__assert_workout_visible(selenium, 'Evening Ride')
 
     def test_filter_by_year_and_month(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/search/search?year=2024&month=1'))
+        self.login(selenium, '/search/search?year=2024&month=1')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Search Results')
@@ -186,8 +184,7 @@ class TestSearch(SeleniumTestBaseClass):
             assert alice is not None
             aliceId = alice.id
 
-        self.login(selenium)
-        selenium.get(self.build_url(f'/search/search?participantsFilterActive=1&participants={aliceId}'))
+        self.login(selenium, f'/search/search?participantsFilterActive=1&participants={aliceId}')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Search Results')
@@ -199,8 +196,7 @@ class TestSearch(SeleniumTestBaseClass):
         self.__assert_workout_not_visible(selenium, 'Workout Session')
 
     def test_filter_by_no_participants(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/search/search?participantsFilterActive=1'))
+        self.login(selenium, '/search/search?participantsFilterActive=1')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Search Results')
@@ -213,8 +209,7 @@ class TestSearch(SeleniumTestBaseClass):
         self.__assert_workout_not_visible(selenium, 'Trail Run')
 
     def test_filter_by_any_participant(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/search/search?participantsFilterActive=1&anyParticipant=1'))
+        self.login(selenium, '/search/search?participantsFilterActive=1&anyParticipant=1')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Search Results')
@@ -245,10 +240,7 @@ class TestSearch(SeleniumTestBaseClass):
             aliceId = alice.id
             bobId = bob.id
 
-        self.login(selenium)
-        selenium.get(
-            self.build_url(f'/search/search?participantsFilterActive=1&participants={aliceId}&participants={bobId}')
-        )
+        self.login(selenium, f'/search/search?participantsFilterActive=1&participants={aliceId}&participants={bobId}')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Search Results')
@@ -264,8 +256,7 @@ class TestSearch(SeleniumTestBaseClass):
             assert bike is not None
             bikeId = bike.id
 
-        self.login(selenium)
-        selenium.get(self.build_url(f'/search/search?equipmentFilterActive=1&equipment_ids={bikeId}'))
+        self.login(selenium, f'/search/search?equipmentFilterActive=1&equipment_ids={bikeId}')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Search Results')
@@ -286,11 +277,8 @@ class TestSearch(SeleniumTestBaseClass):
             bikeId = bike.id
             runningShoesId = runningShoes.id
 
-        self.login(selenium)
-        selenium.get(
-            self.build_url(
-                f'/search/search?equipmentFilterActive=1&equipment_ids={bikeId}&equipment_ids={runningShoesId}'
-            )
+        self.login(
+            selenium, f'/search/search?equipmentFilterActive=1&equipment_ids={bikeId}&equipment_ids={runningShoesId}'
         )
 
         WebDriverWait(selenium, 5).until(
@@ -304,8 +292,7 @@ class TestSearch(SeleniumTestBaseClass):
         self.__assert_workout_not_visible(selenium, 'Workout Session')
 
     def test_filter_by_no_equipment(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/search/search?equipmentFilterActive=1'))
+        self.login(selenium, '/search/search?equipmentFilterActive=1')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Search Results')
@@ -318,8 +305,7 @@ class TestSearch(SeleniumTestBaseClass):
         self.__assert_workout_not_visible(selenium, 'Workout Session')
 
     def test_all_equipment_checkbox_skips_equipment_filter(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/search/search?equipmentFilterActive=1&allEquipment=1'))
+        self.login(selenium, '/search/search?equipmentFilterActive=1&allEquipment=1')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Search Results')
@@ -340,8 +326,7 @@ class TestSearch(SeleniumTestBaseClass):
             assert oldMat is not None
             oldMatId = oldMat.id
 
-        self.login(selenium)
-        selenium.get(self.build_url(f'/search/search?equipmentFilterActive=1&equipment_ids={oldMatId}'))
+        self.login(selenium, f'/search/search?equipmentFilterActive=1&equipment_ids={oldMatId}')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Search Results')
@@ -354,8 +339,7 @@ class TestSearch(SeleniumTestBaseClass):
         self.__assert_workout_not_visible(selenium, 'Trail Run')
 
     def test_filter_by_distance_keeps_fitness_workouts(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/search/search?distanceMin=20&distanceMax=40'))
+        self.login(selenium, '/search/search?distanceMin=20&distanceMax=40')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Search Results')
@@ -367,8 +351,7 @@ class TestSearch(SeleniumTestBaseClass):
         self.__assert_workout_not_visible(selenium, 'Trail Run')
 
     def test_filter_by_distance_max(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/search/search?distanceMin=10&distanceMax=20'))
+        self.login(selenium, '/search/search?distanceMin=10&distanceMax=20')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Search Results')
@@ -386,8 +369,7 @@ class TestSearch(SeleniumTestBaseClass):
             assert bike is not None
             bikeId = bike.id
 
-        self.login(selenium)
-        selenium.get(self.build_url(f'/search/search?year=2024&equipmentFilterActive=1&equipment_ids={bikeId}'))
+        self.login(selenium, f'/search/search?year=2024&equipmentFilterActive=1&equipment_ids={bikeId}')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Search Results')

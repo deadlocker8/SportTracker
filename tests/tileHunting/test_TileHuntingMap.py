@@ -95,8 +95,7 @@ class TestTileHuntingMap(SeleniumTestBaseClass):
         resetButton.click()
 
     def test_date_range_filter(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/map/tileHunting'))
+        self.login(selenium, '/map/tileHunting')
         self.__wait_for_tile_count(selenium, 2)
 
         self.__open_filter(selenium)
@@ -127,8 +126,7 @@ class TestTileHuntingMap(SeleniumTestBaseClass):
         self.__wait_for_tile_count(selenium, 2)
 
     def test_year_filter(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/map/tileHunting'))
+        self.login(selenium, '/map/tileHunting')
         self.__wait_for_tile_count(selenium, 2)
 
         self.__open_filter(selenium)
@@ -153,8 +151,7 @@ class TestTileHuntingMap(SeleniumTestBaseClass):
         self.__wait_for_tile_count(selenium, 2)
 
     def test_switch_back_to_years_filter_after_date_range(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/map/tileHunting'))
+        self.login(selenium, '/map/tileHunting')
         self.__wait_for_tile_count(selenium, 2)
 
         # apply a date range filter first

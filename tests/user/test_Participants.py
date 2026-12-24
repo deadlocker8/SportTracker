@@ -19,16 +19,14 @@ def prepare_test_data(app):
 
 class TestParticipants(SeleniumTestBaseClass):
     def __open_add_form(self, selenium):
-        self.login(selenium)
-        selenium.get(self.build_url('/settings/participants/add'))
+        self.login(selenium, '/settings/participants/add')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'New Participant')
         )
 
     def __open_edit_form(self, selenium):
-        self.login(selenium)
-        selenium.get(self.build_url('/settings/participants/edit/1'))
+        self.login(selenium, '/settings/participants/edit/1')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Edit Participant')

@@ -238,8 +238,7 @@ class TestLongDistanceTours(SeleniumTestBaseClass):
 
         # check other user can see long-distance tour
         self.logout(selenium)
-        self.login(selenium, username=TEST_USERNAME_2, password=TEST_PASSWORD_2)
-        selenium.get(self.build_url('/longDistanceTours'))
+        self.login(selenium, '/longDistanceTours', username=TEST_USERNAME_2, password=TEST_PASSWORD_2)
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Long-distance Tours')
         )
@@ -284,8 +283,7 @@ class TestLongDistanceTours(SeleniumTestBaseClass):
 
         # check notification "updated" is shown
         self.logout(selenium)
-        self.login(selenium)
-        selenium.get(self.build_url('/notifications'))
+        self.login(selenium, '/notifications')
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Notifications')
         )

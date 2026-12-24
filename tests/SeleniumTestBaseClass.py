@@ -19,15 +19,19 @@ class SeleniumTestBaseClass(ABC):
         return f'{SeleniumTestBaseClass.get_base_url()}{path}'
 
     @staticmethod
-    def login(selenium, username=TEST_USERNAME, password=TEST_PASSWORD) -> None:
-        selenium.get(SeleniumTestBaseClass.get_base_url())
+    def login(selenium, path: str | None = None, username=TEST_USERNAME, password=TEST_PASSWORD) -> None:
+        url = SeleniumTestBaseClass.build_url(path) if path is not None else SeleniumTestBaseClass.get_base_url()
+        selenium.get(url)
 
         selenium.find_element(By.ID, 'username').send_keys(username)
         selenium.find_element(By.ID, 'password').send_keys(password)
         selenium.find_elements(By.TAG_NAME, 'button')[0].click()
 
-        now = datetime.now()
-        assert selenium.current_url.endswith(f'/workouts/{now.year}/{now.month}')
+        if path is None:
+            now = datetime.now()
+            assert selenium.current_url.endswith(f'/workouts/{now.year}/{now.month}')
+        else:
+            assert '/login' not in selenium.current_url
 
     @staticmethod
     def logout(selenium) -> None:

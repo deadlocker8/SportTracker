@@ -152,8 +152,7 @@ class TestEquipmentPresets(SeleniumTestBaseClass):
             bike_id = self.__get_equipment_id('My Bike')
             clothes_id = self.__get_equipment_id('My Clothes')
 
-        self.login(selenium)
-        selenium.get(self.build_url('/equipment/presets/add/BIKING'))
+        self.login(selenium, '/equipment/presets/add/BIKING')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'New Equipment Preset')
@@ -181,8 +180,7 @@ class TestEquipmentPresets(SeleniumTestBaseClass):
             preset = EquipmentPresetService.add('Old Preset', WorkoutType.BIKING, [bike_id], user_id)
             preset_id = preset.id
 
-        self.login(selenium)
-        selenium.get(self.build_url(f'/equipment/presets/edit/{preset_id}'))
+        self.login(selenium, f'/equipment/presets/edit/{preset_id}')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Edit Equipment Preset')
@@ -208,8 +206,7 @@ class TestEquipmentPresets(SeleniumTestBaseClass):
         assert '1 selected' in card.text
 
     def test_add_preset_without_equipment(self, server, selenium: WebDriver, app):
-        self.login(selenium)
-        selenium.get(self.build_url('/equipment/presets/add/BIKING'))
+        self.login(selenium, '/equipment/presets/add/BIKING')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'New Equipment Preset')

@@ -35,8 +35,7 @@ def get_absences(app) -> list[Absence]:
 
 class TestAbsencesOverview(SeleniumTestBaseClass):
     def test_absences_page_no_entries(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/absences/'))
+        self.login(selenium, '/absences/')
 
         assert 'Absences' in selenium.find_element(By.CLASS_NAME, 'headline-text').text
         assert 'No absences yet' in selenium.find_element(By.CSS_SELECTOR, 'section').text
@@ -46,8 +45,7 @@ class TestAbsencesOverview(SeleniumTestBaseClass):
         add_absence(app, AbsenceType.SICKNESS, date(2026, 2, 3), date(2026, 2, 5))
         add_absence(app, AbsenceType.SICKNESS, date(2026, 3, 1), date(2026, 3, 1))
 
-        self.login(selenium)
-        selenium.get(self.build_url('/absences/'))
+        self.login(selenium, '/absences/')
 
         headlines = [element.text for element in selenium.find_elements(By.CSS_SELECTOR, 'section h3')]
         assert headlines == ['2026', '2025']
@@ -64,8 +62,7 @@ class TestAbsencesOverview(SeleniumTestBaseClass):
 
 class TestAbsenceAdd(SeleniumTestBaseClass):
     def __open_add_form(self, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/absences/add'))
+        self.login(selenium, '/absences/add')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'New Absence')
@@ -128,8 +125,7 @@ class TestAbsenceAdd(SeleniumTestBaseClass):
 
 class TestAbsenceEdit(SeleniumTestBaseClass):
     def __open_edit_form(self, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/absences/edit/1'))
+        self.login(selenium, '/absences/edit/1')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element((By.CLASS_NAME, 'headline-text'), 'Edit Absence')
@@ -157,8 +153,7 @@ class TestAbsenceEdit(SeleniumTestBaseClass):
         assert get_absences(app)[0].note == 'Cold'
 
     def test_edit_absence_unknown_id(self, server, selenium: WebDriver):
-        self.login(selenium)
-        selenium.get(self.build_url('/absences/edit/42'))
+        self.login(selenium, '/absences/edit/42')
 
         assert len(selenium.find_elements(By.ID, 'absence-start-date')) == 0
 
@@ -167,8 +162,7 @@ class TestAbsenceDelete(SeleniumTestBaseClass):
     def test_delete_absence(self, server, selenium: WebDriver, app):
         add_absence(app, AbsenceType.SICKNESS, date(2026, 2, 3), date(2026, 2, 5))
 
-        self.login(selenium)
-        selenium.get(self.build_url('/absences/'))
+        self.login(selenium, '/absences/')
 
         selenium.find_element(By.CSS_SELECTOR, 'a[data-bs-toggle="modal"]').click()
         WebDriverWait(selenium, 5).until(

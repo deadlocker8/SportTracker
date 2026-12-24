@@ -27,8 +27,7 @@ class TestAbsenceWorkouts(SeleniumTestBaseClass):
     def test_absence_card_within_month(self, server, selenium: WebDriver, app):
         add_absence(app, AbsenceType.SICKNESS, date(2026, 3, 2), date(2026, 3, 4), 'Flu')
 
-        self.login(selenium)
-        selenium.get(self.build_url('/workouts/2026/3'))
+        self.login(selenium, '/workouts/2026/3')
 
         cards = self.__get_absence_cards_of_selected_month(selenium)
         assert len(cards) == 1
@@ -40,9 +39,7 @@ class TestAbsenceWorkouts(SeleniumTestBaseClass):
     def test_absence_card_spanning_two_months(self, server, selenium: WebDriver, app):
         add_absence(app, AbsenceType.VACATION, date(2026, 7, 28), date(2026, 8, 10))
 
-        self.login(selenium)
-
-        selenium.get(self.build_url('/workouts/2026/7'))
+        self.login(selenium, '/workouts/2026/7')
         cards = self.__get_absence_cards_of_selected_month(selenium)
         assert len(cards) == 1
         assert '7/28/26 – 8/10/26' in cards[0].text
@@ -58,8 +55,7 @@ class TestAbsenceWorkouts(SeleniumTestBaseClass):
         add_absence(app, AbsenceType.VACATION, date(2026, 3, 1), date(2026, 3, 10))
         add_absence(app, AbsenceType.SICKNESS, date(2026, 3, 5), date(2026, 3, 6))
 
-        self.login(selenium)
-        selenium.get(self.build_url('/workouts/2026/3'))
+        self.login(selenium, '/workouts/2026/3')
 
         cards = self.__get_absence_cards_of_selected_month(selenium)
         assert len(cards) == 2
@@ -69,8 +65,7 @@ class TestAbsenceWorkouts(SeleniumTestBaseClass):
     def test_absence_card_single_day(self, server, selenium: WebDriver, app):
         add_absence(app, AbsenceType.SICKNESS, date(2026, 3, 2), date(2026, 3, 2))
 
-        self.login(selenium)
-        selenium.get(self.build_url('/workouts/2026/3'))
+        self.login(selenium, '/workouts/2026/3')
 
         cardText = self.__get_absence_cards_of_selected_month(selenium)[0].text
         assert '3/2/26' in cardText

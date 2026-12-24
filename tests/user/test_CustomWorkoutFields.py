@@ -24,8 +24,7 @@ def prepare_test_data(app):
 
 class TestCustomWorkoutFields(SeleniumTestBaseClass):
     def __open_add_form(self, selenium):
-        self.login(selenium)
-        selenium.get(self.build_url('/settings/customFields/add/BIKING'))
+        self.login(selenium, '/settings/customFields/add/BIKING')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element(
@@ -34,8 +33,7 @@ class TestCustomWorkoutFields(SeleniumTestBaseClass):
         )
 
     def __open_edit_form(self, selenium):
-        self.login(selenium)
-        selenium.get(self.build_url('/settings/customFields/edit/1'))
+        self.login(selenium, '/settings/customFields/edit/1')
 
         WebDriverWait(selenium, 5).until(
             expected_conditions.text_to_be_present_in_element(

@@ -37,7 +37,6 @@ ruff = "0.17.5"
 pre-commit = "4.7.0"
 mypy = "2.4.1"
 pytest = "9.2.0"
-pytest-selenium = "4.1.0"
 selenium = "4.52.0"
 
 types-python-dateutil = "*"
@@ -84,7 +83,6 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 pythonpath = "sporttracker"
-addopts = "--driver Firefox"
 
 [tool.bandit]
 exclude_dirs = [
