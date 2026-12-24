@@ -3,6 +3,7 @@
 - add: automatic month goal reduction for absences: month goals can be reduced in proportion to the number of absence days in the month. This can be enabled separately for sickness and vacation in the settings (#327)
 - add: new API version v2.4.0: month goals now contain the reduced goal values and the number of absence days (#327)
 - add: heart rate data is now also shown as a chart on the map alongside elevation and speed (#328)
+- add: the map of a single workout now shows a bar with the active and pause phases of the workout (#330)
 - fix: heart-rate chart is working again (#325)
 - fix: ensure leaflet-elevation dependencies are loaded from js bundle and not unpkg (#329)
 
