@@ -93,6 +93,7 @@ def construct_blueprint(
     distanceWorkoutService: DistanceWorkoutService,
     gpxPreviewImageSettings: dict[str, Any],
     plannedTourService: PlannedTourService,
+    gpxService: GpxService,
 ) -> Blueprint:
     maps = Blueprint('maps', __name__, static_folder='static')
 
@@ -189,6 +190,7 @@ def construct_blueprint(
             heartRateUrl=url_for('workouts.getHeartRateData', workout_id=workout_id)
             if HeartRateService.has_heart_rate_data(workout_id)
             else None,
+            workoutPhases=__get_workout_phases(workout),
             editUrl=url_for('distanceWorkouts.edit', workout_id=workout_id),
             tileRenderUrl=url_for('maps.tileOverlay'),
             tileHuntingFilterState=get_tile_hunting_filter_state_by_user(current_user.id),
@@ -210,6 +212,7 @@ def construct_blueprint(
                 shareCode=shareCode,
                 file_format=GpxService.GPX_FILE_EXTENSION,
             ),
+            workoutPhases=__get_workout_phases(workout),
         )
 
     @maps.route('/map/plannedTour/<int:tour_id>', methods=['GET'])
@@ -593,6 +596,17 @@ def construct_blueprint(
         db.session.commit()
 
         return redirect(redirectUrl)
+
+    def __get_workout_phases(workout: DistanceWorkout) -> dict | None:
+        gpxMetadata = workout.get_gpx_metadata()
+        if gpxMetadata is None:
+            return None
+
+        try:
+            return gpxService.get_workout_phases(gpxMetadata.gpx_file_name).to_json()
+        except Exception:
+            LOGGER.exception(f'Error while detecting workout phases for workout {workout.id}')
+            return None
 
     def __create_visited_tile_service(
         quickFilterState: QuickFilterState,

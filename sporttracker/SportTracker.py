@@ -392,6 +392,7 @@ class SportTracker(FlaskBaseApp):
                 app.config['DISTANCE_WORKOUT_SERVICE'],
                 self._settings['gpxPreviewImages'],
                 app.config['PLANNED_TOUR_SERVICE'],
+                app.config['GPX_SERVICE'],
             )
         )
         app.register_blueprint(QuickFilterBlueprint.construct_blueprint())

@@ -12,8 +12,10 @@
         {% import 'macros.jinja2' as macros with context %}
         {{ macros.header() }}
         <link type="text/css" rel="stylesheet" href="{{ url_for('static', filename="css/leaflet-theme.css") }}"/>
+        <link type="text/css" rel="stylesheet" href="{{ url_for('static', filename="css/pauseChart.css") }}"/>
     </head>
     <body class="bg-dark text-light">
+        {% set showPauseChart = workoutPhases and workoutPhases.phases %}
         {{ macros.navbar('workouts') }}
 
         {% import 'workout/workoutMacros.jinja2' as workoutMacros with context %}
@@ -105,7 +107,30 @@
 
         <div class="row mx-3 mx-xl-5">
             <div class="col col-12 col-xl-10 p-0">
-                <div id="map" class="leaflet-map text-dark"></div>
+                <div id="map" class="leaflet-map text-dark{% if showPauseChart %} map-with-pause-chart{% endif %}"></div>
+
+                {% if showPauseChart %}
+                <div id="pauseChart" class="pause-chart card bg-body-secondary px-3 py-2" data-bs-theme="dark">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between mb-2">
+                        <div class="fw-bold">{{ gettext('Active and pause time') }}</div>
+                        <div class="d-flex flex-wrap gap-3 small">
+                            <div class="d-flex align-items-center">
+                                <span class="pause-chart-legend pause-chart-legend-active me-2"></span>
+                                {{ gettext('Active') }}:&nbsp;<span class="pause-chart-active-value"></span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span class="pause-chart-legend pause-chart-legend-pause me-2"></span>
+                                {{ gettext('Pause') }}:&nbsp;<span class="pause-chart-pause-value"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pause-chart-bar"></div>
+                    <div class="d-flex justify-content-between small text-body-secondary mt-1">
+                        <span class="pause-chart-start"></span>
+                        <span class="pause-chart-end"></span>
+                    </div>
+                </div>
+                {% endif %}
             </div>
 
             <!-- large displays -->
@@ -188,9 +213,11 @@
         <script>
             gpxUrl = {{ gpxUrl | tojson }};
             heartRateUrl = {{ heartRateUrl | default(none) | tojson }};
+            workoutPhases = {{ workoutPhases | default(none) | tojson }};
             tileApiUrl = '{{ url_for("maps.tileOverlay") }}?workout_id={{ workout.id }}';
             mapMinZoomLevel = {{ mapMinZoomLevel }};
             baseZoomLevel = {{ baseZoomLevel }};
+            pauseChartLocale = {active: {{ gettext('Active') | tojson }}, pause: {{ gettext('Pause') | tojson }}};
             isGridActive = {% if tileHuntingFilterState is defined and tileHuntingFilterState.is_show_grid_active %}true{% else %}false{% endif %};
         </script>
 
@@ -201,5 +228,6 @@
         <script defer src="{{ url_for('static', filename='js/mapCommon.js') }}" type="text/javascript"></script>
         <script defer src="{{ url_for('static', filename='js/mapHeartRate.js') }}" type="text/javascript"></script>
         <script defer src="{{ url_for('static', filename='js/mapSingleWorkout.js') }}" type="text/javascript"></script>
+        <script defer src="{{ url_for('static', filename='js/workoutPauseChart.js') }}" type="text/javascript"></script>
     </body>
 </html>

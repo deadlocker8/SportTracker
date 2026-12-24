@@ -1,0 +1,53 @@
+.map-with-pause-chart {
+    height: 55vh !important;
+}
+
+.pause-chart {
+    --pause-chart-active: var(--bs-primary);
+    --pause-chart-pause: var(--bs-gray-500);
+    --pause-chart-hover: white;
+}
+
+.pause-chart-bar {
+    position: relative;
+    height: 1rem;
+    border-radius: 4px;
+    background-color: var(--pause-chart-active);
+    overflow: hidden;
+}
+
+.pause-chart-segment {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    cursor: pointer;
+}
+
+.pause-chart-segment:hover {
+    background-color: var(--pause-chart-hover);
+}
+
+.pause-chart-active {
+    background-color: var(--pause-chart-active);
+}
+
+.pause-chart-pause {
+    z-index: 1;
+    min-width: 4px;
+    background-color: var(--pause-chart-pause);
+}
+
+.pause-chart-legend {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 2px;
+}
+
+.pause-chart-legend-active {
+    background-color: var(--pause-chart-active);
+}
+
+.pause-chart-legend-pause {
+    background-color: var(--pause-chart-pause);
+}
