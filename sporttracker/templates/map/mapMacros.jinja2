@@ -1,4 +1,6 @@
 {% macro mapLocale() -%}
+    {#- translations may contain soft hyphens for HTML wrapping, but the chart renders them as SVG text -#}
+    {% filter replace('&shy;', '') %}
     <script>
         map_locale = {
             'Acceleration': '{{ gettext('Acceleration') }}',
@@ -34,6 +36,7 @@
             'button_reset': '{{ gettext('Reset zoom') }}',
         };
     </script>
+    {% endfilter %}
 {%- endmacro %}
 
 {% macro meta_info_item(icon, iconColor, title, iconClass='material-symbols-outlined filled', helpClass='', helpText='') -%}
