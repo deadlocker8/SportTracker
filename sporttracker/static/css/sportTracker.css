@@ -1,6 +1,7 @@
 :root {
     --color-background: #212121;
     --color-absence: var(--bs-danger);
+    --color-orange: #FD7E14;
 }
 
 @font-face {
@@ -110,32 +111,32 @@ body {
 }
 
 .bg-orange {
-    background-color: #FD7E14;
+    background-color: var(--color-orange);
 }
 
 .text-orange {
-    color: #FD7E14;
+    color: var(--color-orange);
 }
 
 .border-orange {
-    border-color: #FD7E14 !important;
+    border-color: var(--color-orange) !important;
 }
 
 .btn-orange {
     --bs-btn-color: #000;
-    --bs-btn-bg: #FD7E14;
-    --bs-btn-border-color: #FD7E14;
+    --bs-btn-bg: var(--color-orange);
+    --bs-btn-border-color: var(--color-orange);
     --bs-btn-hover-color: #000;
     --bs-btn-hover-bg: #E17214;
-    --bs-btn-hover-border-color: #FD7E14;
+    --bs-btn-hover-border-color: var(--color-orange);
     --bs-btn-focus-shadow-rgb: 253, 126, 20;
     --bs-btn-active-color: #000;
-    --bs-btn-active-bg: #FD7E14;
+    --bs-btn-active-bg: var(--color-orange);
     --bs-btn-active-border-color: #E17214;
     --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
     --bs-btn-disabled-color: #000;
-    --bs-btn-disabled-bg: #FD7E14;
-    --bs-btn-disabled-border-color: #FD7E14
+    --bs-btn-disabled-bg: var(--color-orange);
+    --bs-btn-disabled-border-color: var(--color-orange)
 }
 
 .calendar-container {
