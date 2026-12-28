@@ -380,17 +380,19 @@ def construct_blueprint(
                 year, monthNumber, quickFilterState.get_active_workout_types()
             )
 
+            workoutsPerDay: dict[int, list[Workout]] = defaultdict(list)
+            for workout in sorted(workouts, key=lambda w: w.start_time):
+                workoutsPerDay[workout.start_time.day].append(workout)
+
             days = []
             for dayNumber in range(1, numberOfDays + 1):
-                numberOfWorkoutsPerType = {}
-                colors = []
-                for workoutType in quickFilterState.get_active_workout_types():
-                    numberOfWorkouts = __get_number_of_workouts_per_day_by_type(
-                        workouts, workoutType, year, monthNumber, dayNumber
-                    )
-                    numberOfWorkoutsPerType[workoutType] = numberOfWorkouts
-                    if numberOfWorkouts > 0:
-                        colors.append(workoutType.background_color_hex)
+                workoutsOfDay = workoutsPerDay.get(dayNumber, [])
+                workoutTypesOfDay = {workout.type for workout in workoutsOfDay}
+                colors = [
+                    workoutType.background_color_hex
+                    for workoutType in quickFilterState.get_active_workout_types()
+                    if workoutType in workoutTypesOfDay
+                ]
 
                 gradient = __determine_gradient(colors)
                 currentDate = date(year=year, month=monthNumber, day=dayNumber)
@@ -399,7 +401,7 @@ def construct_blueprint(
                 days.append(
                     {
                         'number': dayNumber,
-                        'numberOfWorkoutsPerType': numberOfWorkoutsPerType,
+                        'workouts': workoutsOfDay,
                         'gradient': gradient,
                         'isWeekend': isWeekend,
                         'absences': [absence for absence in absencesInYear if absence.contains_date(currentDate)],
@@ -424,27 +426,6 @@ def construct_blueprint(
             selectedYear=year,
             quickFilterState=quickFilterState,
         )
-
-    def __get_number_of_workouts_per_day_by_type(
-        workouts: list[Workout], workoutType: WorkoutType, year: int, month: int, day: int
-    ) -> int:
-        counter = 0
-        for workout in workouts:
-            if workout.type != workoutType:
-                continue
-
-            if workout.start_time.year != year:
-                continue
-
-            if workout.start_time.month != month:
-                continue
-
-            if workout.start_time.day != day:
-                continue
-
-            counter += 1
-
-        return counter
 
     def __determine_gradient(colors: list[str]) -> str | None:
         if not colors:

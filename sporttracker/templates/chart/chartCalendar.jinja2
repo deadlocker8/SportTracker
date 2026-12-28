@@ -1,10 +1,19 @@
 <!DOCTYPE html>
-{% macro absence_tooltip(absences) -%}
+{% import 'workout/workoutMacros.jinja2' as workoutMacros with context %}
+
+{% macro day_tooltip(absences, workouts) -%}
     {%- for absence in absences -%}
-        <div class="d-flex align-items-center justify-content-center">
+        <div class="d-flex align-items-center">
             <span class="material-symbols-outlined filled fs-6 me-1">{{ absence.type.icon }}</span>
             <span>{{ absence.type.get_localized_name() }}:&nbsp;{{ absence.start_date | format_date }}{% if absence.start_date != absence.end_date %}&nbsp;&ndash;&nbsp;{{ absence.end_date | format_date }}{% endif %}</span>
         </div>
+    {%- endfor -%}
+    {%- for workout in workouts -%}
+        <a href="{{ url_for('workouts.listWorkouts', year=workout.start_time.year, month=workout.start_time.month, _anchor='workout-' ~ workout.id) }}"
+           class="calendar-tooltip-workout d-flex align-items-center py-1 text-reset text-decoration-none">
+            {{ workoutMacros.workout_type_icon_small(workout.type, fontSize='fs-6', classes='flex-shrink-0 me-2') }}
+            <span class="text-truncate">{{ workout.name | e }}</span>
+        </a>
     {%- endfor -%}
 {%- endmacro %}
 
@@ -80,17 +89,17 @@
                                         {% set weekendBorder = 'bg-secondary text-black' %}
                                     {% endif %}
 
-                                    {% set absenceAttributes = '' %}
-                                    {% if day['absences'] %}
-                                        {% set absenceAttributes %}data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="{{ absence_tooltip(day['absences']) | e }}"{% endset %}
+                                    {% set tooltipAttributes = '' %}
+                                    {% if day['absences'] or day['workouts'] %}
+                                        {% set tooltipAttributes %}data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="{{ day_tooltip(day['absences'], day['workouts']) | e }}"{% endset %}
                                     {% endif %}
 
                                     {% if day['gradient'] is none and day['absences'] %}
-                                        <div class="d-flex align-items-center justify-content-center badge mx-1 calendar-cell text-black absence-day" {{ absenceAttributes }}>{{ day['number'] }}</div>
+                                        <div class="d-flex align-items-center justify-content-center badge mx-1 calendar-cell text-black absence-day" {{ tooltipAttributes }}>{{ day['number'] }}</div>
                                     {% elif day['gradient'] is none %}
                                         <div class="d-flex align-items-center justify-content-center badge mx-1 calendar-cell text-secondary {{ weekendBorder }} border border-secondary">{{ day['number'] }}</div>
                                     {% else %}
-                                        <div class="d-flex align-items-center justify-content-center badge mx-1 calendar-cell text-black {{ weekendBorder }} {% if day['absences'] %}absence-day-with-workout{% endif %}" style="{{ day['gradient'] }}" {{ absenceAttributes }}>{{ day['number'] }}</div>
+                                        <div class="d-flex align-items-center justify-content-center badge mx-1 calendar-cell text-black {{ weekendBorder }} {% if day['absences'] %}absence-day-with-workout{% endif %}" style="{{ day['gradient'] }}" {{ tooltipAttributes }}>{{ day['number'] }}</div>
                                     {% endif %}
 
                                 {% endfor %}
@@ -109,7 +118,11 @@
         <script>
             document.querySelectorAll('.calendar-cell[data-bs-toggle="tooltip"]').forEach(function(element)
             {
-                new bootstrap.Tooltip(element);
+                new bootstrap.Tooltip(element, {
+                    container: element,
+                    customClass: 'calendar-tooltip',
+                    delay: {show: 0, hide: 150}
+                });
             });
         </script>
     </body>
