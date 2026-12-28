@@ -209,6 +209,14 @@ body {
     border-width: 10px !important;
 }
 
+.workout-card {
+    scroll-margin-top: 6rem;
+}
+
+.workout-card:target {
+    outline: 4px solid var(--color-orange);
+}
+
 .absence-bracket {
     position: relative;
     flex: 0 0 1.25rem;

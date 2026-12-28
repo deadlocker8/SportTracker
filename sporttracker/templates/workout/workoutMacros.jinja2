@@ -200,7 +200,7 @@
 {% macro render_distance_workout_card(workout, renderAsRow=false, useSmallIcon=false) -%}
     <div class="row py-2">
         <div class="col col-12 mx-auto">
-            <div class="card">
+            <div class="card workout-card" id="workout-{{ workout.id }}">
                 <div class="row g-0">
                     <div class="col col-3 col-md-3 d-flex flex-column align-items-center justify-content-center my-3 ps-1">
                         {% if useSmallIcon %}
@@ -262,7 +262,7 @@
 {% macro render_fitness_workout_card(workout, renderAsRow=false, useSmallIcon=false) -%}
     <div class="row py-2">
         <div class="col col-12 mx-auto">
-            <div class="card">
+            <div class="card workout-card" id="workout-{{ workout.id }}">
                 <div class="row g-0">
                     <div class="col col-3 col-md-3 d-flex flex-column align-items-center justify-content-center my-3 ps-1">
                         {% if useSmallIcon %}

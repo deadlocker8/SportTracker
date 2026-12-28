@@ -74,8 +74,10 @@ class TestWorkoutCalendar(SeleniumTestBaseClass):
         assert tooltip.text.index('Vacation') < tooltip.text.index('Morning Run')
         assert len(tooltip.find_elements(By.TAG_NAME, 'a')) == 2
 
-    def test_calendar_click_on_workout_opens_month(self, server, selenium: WebDriver, app):
+    def test_calendar_click_on_workout_scrolls_to_highlighted_workout(self, server, selenium: WebDriver, app):
         workout_id = add_workout(app, 'Morning Ride', datetime(2026, 5, 3, 8, 0))
+        for day in range(10, 20):
+            add_workout(app, 'Later Ride', datetime(2026, 5, day, 8, 0))
 
         self.login(selenium, '/charts/calendar/2026')
         self.__open_tooltip(selenium)
@@ -84,3 +86,16 @@ class TestWorkoutCalendar(SeleniumTestBaseClass):
         ActionChains(selenium).move_to_element(link).pause(0.5).click().perform()
 
         WebDriverWait(selenium, 5).until(expected_conditions.url_contains(f'/workouts/2026/5#workout-{workout_id}'))
+        WebDriverWait(selenium, 5).until(lambda driver: driver.execute_script('return window.scrollY') > 0)
+
+        highlighted_cards = selenium.find_elements(By.CSS_SELECTOR, '.workout-card:target')
+        assert [card.get_attribute('id') for card in highlighted_cards] == [f'workout-{workout_id}']
+        assert highlighted_cards[0].value_of_css_property('outline-style') == 'solid'
+
+        is_in_viewport = selenium.execute_script(
+            'const card = arguments[0].getBoundingClientRect();'
+            'const navbar = document.querySelector("nav.navbar").getBoundingClientRect();'
+            'return card.top >= navbar.bottom && card.bottom <= window.innerHeight;',
+            highlighted_cards[0],
+        )
+        assert is_in_viewport
