@@ -33,7 +33,7 @@ natsort = "8.4.0"
 
 [tool.poetry.group.dev.dependencies]
 bandit = "1.9.4"
-ruff = "0.17.5"
+ruff = "0.17.8"
 pre-commit = "4.7.0"
 mypy = "2.5.0"
 pytest = "9.2.0"
