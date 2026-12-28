@@ -1,2 +1,23 @@
+@use "sass:color";
+@use "sass:math";
+
+// Bootstrap 5.3 still uses these global functions, which were removed in Sass 2.0.
+// Can be removed as soon as Bootstrap no longer depends on them.
+@function red($color) {
+  @return math.round(color.channel($color, "red", $space: rgb));
+}
+
+@function green($color) {
+  @return math.round(color.channel($color, "green", $space: rgb));
+}
+
+@function blue($color) {
+  @return math.round(color.channel($color, "blue", $space: rgb));
+}
+
+@function opacity($color) {
+  @return color.channel($color, "alpha");
+}
+
 // Import all of Bootstrap's CSS
 @import "bootstrap/scss/bootstrap";
