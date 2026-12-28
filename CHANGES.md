@@ -5,6 +5,7 @@
 - add: heart rate data is now also shown as a chart on the map alongside elevation and speed (#328)
 - add: the map of a single workout now shows a bar with the active and pause phases of the workout (#330)
 - add: calendar chart: days with workouts now show a tooltip listing the workouts. Clicking a workout opens the corresponding month on the workouts page, scrolls to the workout and highlights it (#331)
+- add: improve year selection for calendar chart, month goals and annual statistics (#332)
 - fix: heart-rate chart is working again (#325)
 - fix: ensure leaflet-elevation dependencies are loaded from js bundle and not unpkg (#329)
 
