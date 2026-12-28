@@ -2250,14 +2250,14 @@ files = [
 
 [[package]]
 name = "selenium"
-version = "4.52.0"
+version = "4.55.0"
 description = "Official Python bindings for Selenium WebDriver"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "selenium-4.52.0-py3-none-any.whl", hash = "sha256:caa2860d486f71cdeb21fee3248c2f604bba590120dfb4d3d18c4d7cf97c6f1f"},
-    {file = "selenium-4.52.0.tar.gz", hash = "sha256:40f423c598cc85390c403ef626c9d3457c1ae834d4cf1f38637ebba3cb6f0d7a"},
+    {file = "selenium-4.55.0-py3-none-any.whl", hash = "sha256:3fe8cd8ecf5412335ae3947d01f8dd304a1697871af2f09d0387ea614deb1844"},
+    {file = "selenium-4.55.0.tar.gz", hash = "sha256:330fc27cf9656281f1bff4ccfa85ec902600fd0efc58afeba0d48491540e1bfd"},
 ]
 
 [package.dependencies]
@@ -2804,4 +2804,4 @@ testing = ["coverage[toml]", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.14"
-content-hash = "03f1efb198cc886d4c8e49ed0c4b93d93caa56b256d73fc2d736d275324d20be"
+content-hash = "397a1d27cb3c2fc45141c191a3f1bd23c71a7857b71e3ede7c0995a54998bf68"

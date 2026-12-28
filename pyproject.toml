@@ -37,7 +37,7 @@ ruff = "0.17.8"
 pre-commit = "4.7.0"
 mypy = "2.5.0"
 pytest = "9.2.0"
-selenium = "4.52.0"
+selenium = "4.55.0"
 
 types-python-dateutil = "*"
 types-requests = "*"
