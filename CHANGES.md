@@ -8,6 +8,7 @@
 - add: improve year selection for calendar chart, month goals and annual statistics (#332)
 - fix: heart-rate chart is working again (#325)
 - fix: ensure leaflet-elevation dependencies are loaded from js bundle and not unpkg (#329)
+- chore: update dependencies (#320)
 
 # 2.4.0 - (18.11.26)
 - add: equipment: date of purchase is no longer a mandatory input field (#321)
