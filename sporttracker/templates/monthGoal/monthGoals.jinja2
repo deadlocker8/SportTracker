@@ -26,13 +26,7 @@
 
                 <div class="row mb-3 mt-4">
                     <div class="col col-12 mx-auto">
-                        <div class="d-flex justify-content-center overflow-x-auto">
-                            {% for year in availableYears %}
-                                <a href="{{ url_for('monthGoals.listMonthGoals', year=year) }}" class="btn btn-primary btn-sm me-1 {% if year==selectedYear %}btn-secondary{% endif %}">
-                                    <span class=" text-light">{{ year }}</span>
-                                </a>
-                            {% endfor %}
-                        </div>
+                        {{ macros.year_select('monthGoals.listMonthGoals', availableYears, selectedYear) }}
                     </div>
                 </div>
 

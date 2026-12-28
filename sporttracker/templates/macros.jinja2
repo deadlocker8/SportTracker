@@ -332,6 +332,28 @@
     {{ workoutMacros.workout_type_icon_small(workoutType, fontSize='fs-4', backgroundColorOverride=backgroundColor) }}
 {%- endmacro %}
 
+{% macro year_select(endpoint, availableYears, selectedYear) -%}
+    <div class="dropdown d-inline-block" id="year-select" data-bs-theme="dark">
+        <button type="button"
+                class="btn btn-sm btn-primary dropdown-toggle d-inline-flex align-items-center"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="{{ gettext('Choose year') }}: {{ selectedYear }}">
+            <span class="material-symbols-outlined filled fs-5 me-2">calendar_today</span>
+            <span id="year-select-current">{{ selectedYear }}</span>
+        </button>
+        <ul class="dropdown-menu overflow-y-auto">
+            {% for year in availableYears | sort(reverse=true) %}
+                <li>
+                    <a href="{{ url_for(endpoint, year=year) }}"
+                       class="dropdown-item text-center {% if year == selectedYear %}active{% endif %}"
+                       {% if year == selectedYear %}aria-current="true"{% endif %}>{{ year }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{%- endmacro %}
+
 {% macro deleteModal(title, text, idSuffix='0', additionalClasses='') -%}
     <div class="modal fade" tabindex="-1" id="delete-modal-{{ idSuffix }}" data-bs-theme="dark">
         <div class="modal-dialog modal-dialog-centered">

@@ -386,6 +386,11 @@ select[disabled] {
     max-height: 30vh;
 }
 
+#year-select .dropdown-menu {
+    --bs-dropdown-min-width: 100%;
+    max-height: 50vh;
+}
+
 .badge-debug:hover {
     cursor: pointer;
 }

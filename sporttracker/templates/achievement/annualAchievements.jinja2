@@ -148,11 +148,7 @@
             <section class="py-5 text-center container">
                 <div class="row mb-5">
                     <div class="col col-12 mx-auto">
-                        {% for year in availableYears %}
-                            <a href="{{ url_for('annualAchievements.showAnnualAchievementsByYear', year=year) }}" class="btn btn-primary btn-sm {% if year==selectedYear %}btn-secondary{% endif %}">
-                                <span class="text-light">{{ year }}</span>
-                            </a>
-                        {% endfor %}
+                        {{ macros.year_select('annualAchievements.showAnnualAchievementsByYear', availableYears, selectedYear) }}
                     </div>
                 </div>
 

@@ -45,18 +45,12 @@ class TestMonthGoals(SeleniumTestBaseClass):
 
     @staticmethod
     def __get_selected_year(selenium: WebDriver) -> str:
-        selectedYears = selenium.find_elements(By.CSS_SELECTOR, 'section a.btn-secondary')
-        assert len(selectedYears) == 1
-        return selectedYears[0].text.strip()
+        return selenium.find_element(By.ID, 'year-select-current').text.strip()
 
     @staticmethod
     def __click_year(selenium: WebDriver, year: int):
-        for yearLink in selenium.find_elements(By.CSS_SELECTOR, 'section a.btn'):
-            if yearLink.text.strip() == str(year):
-                yearLink.click()
-                return
-
-        raise ValueError(f'Could not find year button for {year}')
+        selenium.find_element(By.CSS_SELECTOR, '#year-select .dropdown-toggle').click()
+        WebDriverWait(selenium, 5).until(expected_conditions.element_to_be_clickable((By.LINK_TEXT, str(year)))).click()
 
     def test_month_goals_no_goals(self, server, selenium: WebDriver):
         self.login(selenium, '/goals')
